@@ -4,7 +4,7 @@
 
 도보 여행이 끝나면 도그밋을 포함해 따라오던 동료도 함께 도착합니다. 목적지 도착, 중간 정지, 조우에 모두 적용됩니다. 기다리라고 한 동료는 제자리에 남습니다. `Scripts/RBFVanillaJourney.pex`도 반드시 함께 업데이트하세요.
 
-시나리오 팩의 사건에 `"companion": "required"` 또는 `"none"` 조건을 쓸 수 있습니다. 동료가 있을 때만, 또는 혼자일 때만 등장하는 사건을 만들 수 있습니다. [CompanionTrial.json](CompanionTrial.json)에 하나씩 들어 있습니다.
+시나리오 팩의 사건에 `"companion": "required"` 또는 `"none"` 조건을 쓸 수 있습니다. 동료가 있을 때만, 또는 혼자일 때만 등장하는 사건을 만들 수 있습니다. 폼 ID로 특정 동료를 지정할 수도 있습니다. [CompanionTrial.json](CompanionTrial.json)에 예제가 있습니다.
 
 새 조건은 함께 설치되는 `F4SE/Plugins/RoadsBetweenFrameworkCompanion.dll`이 처리합니다. 이 파일이 없어도 나머지 기능은 그대로 작동하지만 `companion`을 쓴 팩은 건너뜁니다. `RoadsBetweenFramework.dll`은 0.6.0 빌드 그대로이며 버전도 0.6.0으로 표시됩니다. `Documents/My Games/Fallout4/F4SE/RoadsBetweenFrameworkCompanion.log`에 `Companion condition is ready`가 나오면 정상입니다.
 

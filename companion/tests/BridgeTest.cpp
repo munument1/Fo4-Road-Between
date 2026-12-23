@@ -5,6 +5,7 @@
 #include "ScenarioPacks.h"
 #include <nlohmann/json.hpp>
 #include <Windows.h>
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -22,12 +23,18 @@ using Qualify=void(*)(void* session,const void* rules,const void* account);
 using PerkCheck=bool(*)(const void*,Id);
 using Names=std::set<std::string,std::less<>>;
 void require(bool ok,const std::string& what) {if (!ok) throw std::runtime_error(what);}
-std::optional<bool> state;
+using People=std::vector<Id>;
+std::optional<People> party;
 int asked{};
-std::optional<bool> following() {++asked;return state;}
+std::optional<bool> following(std::span<const Id> who) {
+    ++asked;
+    if (!party) return {};
+    return who.empty()?!party->empty():std::ranges::any_of(who,[](Id id) {return std::ranges::contains(*party,id);});
+}
+constexpr Id dogmeat=0x1D15C,piper=0x2F1E,preston=0x19FD9;
 std::byte* image{};
 fs::path work;
-const Prefixes files{{"fallout4.esm",0},{"kit.esp",0x65000000}};
+const Prefixes files{{"fallout4.esm",0},{"kit.esp",0x65000000},{"small.esl",0xFE012000}};
 
 struct Result {std::shared_ptr<const Library> library;std::string log;};
 Result load(const fs::path& folder) {
@@ -55,8 +62,8 @@ bool grantPerk(const void* self,Id id) {
 }
 bool grantKeyword(const void*,Id id) {return id==0x456;}
 // Only the fields Session::qualify reads, at the framework's own offsets.
-Names qualify(const std::shared_ptr<const Library>& library,std::optional<bool> now) {
-    state=now;
+Names qualify(const std::shared_ptr<const Library>& library,std::optional<People> now) {
+    party=std::move(now);
     alignas(16) std::byte rules[0x100]{},session[0x400]{};
     const Library* raw=library.get();
     rules[0]=rules[0x18]=std::byte{1};
@@ -99,7 +106,7 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
     using rbf::companion::install;
     require(install(nullptr,following)!=nullptr,"missing framework");
     require(install(GetModuleHandleW(L"kernel32.dll"),following)!=nullptr,"wrong module");
-    for (const std::size_t at:{0x7DFCB,0xD3148,0x76CDE}) {
+    for (const std::size_t at:{0x7DFCB,0xD3148,0x76CDE,0x82CF0}) {
         DWORD protection{};
         VirtualProtect(image+at,1,PAGE_EXECUTE_READWRITE,&protection);
         image[at]^=std::byte{4};
@@ -121,24 +128,26 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
             a.count==b.count && a.weight==b.weight && a.cooldown==b.cooldown,"existing story changed");
     }
     asked=0;
-    require(qualify(after.library,true)==qualify(after.library,{}) && !asked,"existing stories must not ask");
+    require(qualify(after.library,People{piper})==qualify(after.library,{}) && !asked,"existing stories must not ask");
     require(qualify(after.library,{}).contains("t/s"),"ordinary perk and keyword conditions");
     std::printf("PASS %zu stories from existing packs load and qualify as before\n",after.library->stories.size());
 
     const auto now=load(trial);
-    require(!now.library->rejected && now.library->stories.size()==2,"trial pack: "+now.log);
-    const std::string with="rb-companion-trial/second-pair-of-hands",alone="rb-companion-trial/only-your-footsteps";
-    require(qualify(now.library,true)==Names{with},"with a companion");
-    require(qualify(now.library,false)==Names{alone},"alone");
-    require(qualify(now.library,{}).empty(),"unknown state hides both");
-    std::puts("PASS required, none and unknown companion states through the framework's departure check");
+    require(!now.library->rejected && now.library->stories.size()==3,"trial pack: "+now.log);
+    const std::string with="rb-companion-trial/second-pair-of-hands",alone="rb-companion-trial/only-your-footsteps",
+        dog="rb-companion-trial/wet-nose";
+    require(qualify(now.library,People{piper})==Names{with},"with a companion");
+    require(qualify(now.library,People{piper,dogmeat})==Names{with,dog},"with Dogmeat");
+    require(qualify(now.library,People{})==Names{alone},"alone");
+    require(qualify(now.library,{}).empty(),"unknown state hides all");
+    std::puts("PASS required, none, named and unknown companion states through the framework's departure check");
 
     auto one=[&](const char* name,const Json& conditions) {
         return load(folder(name,{{"p.json",pack(conditions).dump()}}));
     };
     auto both=[&](const Result& r,bool expected,const char* what) {
         require(!r.library->rejected && r.library->stories.size()==1,std::string(what)+": "+r.log);
-        require(qualify(r.library,true).empty()!=expected && qualify(r.library,false).empty(),what);
+        require(qualify(r.library,People{piper}).empty()!=expected && qualify(r.library,People{}).empty(),what);
     };
     both(one("perk",{{"companion","required"},{"requiresPerks",{"Fallout4.esm|123","Kit.esp|1A"}}}),true,"perks and companion");
     both(one("noperk",{{"companion","required"},{"requiresPerks",{"Fallout4.esm|124"}}}),false,"missing perk still blocks");
@@ -146,7 +155,31 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
     both(one("nokeyword",{{"companion","required"},{"requiresKeywords",list(8,"Fallout4.esm")}}),false,"8 keywords and companion");
     both(one("absent",{{"companion","required"},{"requiresPerks",{"Absent.esp|1"}}}),false,"missing plugin still blocks");
     both(one("seven",{{"companion","required"},{"requiresPerks",list(7,"Fallout4.esm")}}),false,"7 perks and companion");
+    both(one("named",{{"companion","Fallout4.esm|2F1E"},{"requiresPerks",{"Fallout4.esm|123"}}}),true,"perk and named companion");
+    both(one("namedabsent",{{"companion","Fallout4.esm|2F1E"},{"requiresPerks",{"Absent.esp|1"}}}),false,
+         "a named companion must not hide a missing perk plugin");
     std::puts("PASS combined with perks, keywords and missing plugins");
+
+    auto who=[&](const char* name,const Json& value,const People& present) {
+        const auto r=one(name,{{"companion",value}});
+        require(!r.library->rejected && r.library->stories.size()==1,std::string(name)+": "+r.log);
+        return !qualify(r.library,present).empty();
+    };
+    const Json pair={"Fallout4.esm|002F1E","FALLOUT4.esm|19fd9"},mixed={"Absent.esp|800","Fallout4.esm|2F1E"};
+    require(who("pair",pair,{preston}) && who("pair",pair,{piper}) && who("pair",pair,{dogmeat,preston}) &&
+        !who("pair",pair,{dogmeat}) && !who("pair",pair,{}),"any one of a list");
+    require(who("mixed",mixed,{piper}) && !who("mixed",mixed,{0x800}) && !who("gone","Absent.esp|800",{piper,0x800}) &&
+        who("light","Small.esl|801",{0xFE012801}) && who("mod","Kit.esp|801",{0x65000801}),"absent, light and mod plugins");
+    // Two lists in one library must stay apart, also after the packs are read again.
+    auto two=pack({{"companion","Fallout4.esm|1D15C"}});
+    two["stories"].push_back(two["stories"][0]);
+    two["stories"][1]["id"]="u";
+    two["stories"][1]["companion"]=pair;
+    for (int i=0;i<2;++i) {
+        const auto r=load(folder("two",{{"p.json",two.dump()}}));
+        require(qualify(r.library,People{dogmeat})==Names{"t/s"} && qualify(r.library,People{preston})==Names{"t/u"},"separate lists");
+    }
+    std::puts("PASS named companions: one, any of a list, absent, light and mod plugins, separate lists and reload");
 
     auto bad=[&](const char* name,const std::string& text,const char* reason) {
         const auto r=load(folder(name,{{"p.json",text},{"q.json",read(fs::path(docs)/"QuickStart.json")}}));
@@ -157,6 +190,13 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
     bad("word",pack({{"companion","any"}}).dump(),"companion must be");
     bad("null",pack({{"companion",nullptr}}).dump(),"companion must be");
     bad("eight",pack({{"companion","none"},{"requiresPerks",list(8,"Fallout4.esm")}}).dump(),"at most 7");
+    bad("empty",pack({{"companion",Json::array()}}).dump(),"companion must be");
+    bad("nine",pack({{"companion",list(9,"Fallout4.esm")}}).dump(),"companion must be");
+    bad("mix",pack({{"companion",Json::array({"required"})}}).dump(),"companion must be Plugin.esp|LOCAL_HEX_ID");
+    bad("zero",pack({{"companion","Fallout4.esm|0"}}).dump(),"companion requires");
+    bad("wide",pack({{"companion","Small.esl|1000"}}).dump(),"light plugin");
+    bad("same",pack({{"companion",Json::array({"Kit.esp|1A","KIT.esp|00001a"})}}).dump(),"duplicate companion");
+    bad("namedeight",pack({{"companion","Fallout4.esm|2F1E"},{"requiresPerks",list(8,"Fallout4.esm")}}).dump(),"at most 7");
     bad("typo",pack({{"companion","none"},{"companions","none"}}).dump(),"companions");
     auto nested=pack(Json::object());
     nested["stories"][0]["actions"][0]["companion"]="none";
@@ -164,7 +204,7 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
     auto twice=pack({{"companion","none"}}).dump();
     twice.insert(twice.find("\"companion\""),"\"companion\":\"required\",");
     bad("twice",twice,"duplicate field companion");
-    std::puts("PASS 7 invalid packs are skipped with a reason, and the pack beside them still loads");
+    std::puts("PASS 14 invalid packs are skipped with a reason, and the pack beside them still loads");
 }
 }
 extern "C" __declspec(dllexport) int test(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
