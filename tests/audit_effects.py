@@ -13,7 +13,7 @@ TYPES = {('PERK','Locksmith01'),('KYWD','PlayerKeyword'),('WEAP','TireIron'),('A
          ('AVIF','Health'),('AVIF','ActionPoints')}
 BINDINGS = (('Actor','GetPerkRank'),('ActorEquipManager','Singleton'),('ActorEquipManager','EquipObject'),
             ('BGSInventoryItem','GetInstanceData'),('BGSObjectInstance','ctor'),('ActorValue','Singleton'),
-            ('TESObjectREFR','GetInventoryObjectCount'),('BSReadWriteLock','lock_read'))
+            ('ProcessLists','Singleton'),('TESObjectREFR','GetInventoryObjectCount'),('BSReadWriteLock','lock_read'))
 
 def check_records():
     doc=json.loads((ROOT/'tools/FieldTrial.json').read_bytes())
@@ -66,7 +66,7 @@ def check_bindings(game,lib):
             key=values[min(slot,len(values)-1)]
             rva=index[key]
             section=pe.get_section_by_rva(rva)
-            data=owner=='ActorEquipManager' and member=='Singleton'
+            data=owner in ('ActorEquipManager','ProcessLists') and member=='Singleton'
             records.require(rva and section and ((section.Characteristics & 0x80000000) if data else
                             (section.Characteristics & 0x20000000)),owner+'::'+member+' location')
             print(owner+'::'+member,key,'data' if data else 'code',hex(rva))

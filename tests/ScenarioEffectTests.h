@@ -13,6 +13,7 @@ using Json=nlohmann::json;
 constexpr Id gearID=0x65000100,otherGear=0x65000200,customID=0xfe012abc;
 struct Player final:Account {
     bool skilled=true,marked=true,canEquip=true,gearValid=true;
+    std::optional<bool> party=false;
     int grants{},requests{},items{},supplies=5;
     Id last{};
     float health=10,ap=12,custom=8;
@@ -20,6 +21,7 @@ struct Player final:Account {
     void change(Supply,int n) override {supplies+=n;}
     bool perk(Id id)const override{return skilled && (id==0x6500001a || id==0x123);}
     bool keyword(Id id)const override{return marked && id==0xfe012002;}
+    std::optional<bool> accompanied()const override{return party;}
     int owned(Id id)const override{return gearValid && (id==gearID || id==otherGear)?items:-1;}
     bool grant(Id)override{++grants;++items;return true;}
     bool equip(Id id)override{++requests;last=id;return canEquip;}
@@ -121,6 +123,31 @@ inline void run() {
     require(!owned.eligible(strict.library->stories.front()),"owned-only condition");
     p.items=1;owned.qualify(strict,p);
     require(owned.eligible(strict.library->stories.front()),"owned gear allows entry");
+    // The companion state is sampled at departure and holds for the whole trip.
+    Rules trial;
+    trial.library=[&] {
+        const auto own=fixture::make("companion");
+        fixture::write(own/"trial.json",fixture::read("tools/CompanionTrial.json"));
+        return loadPacks(own,files);
+    }();
+    require(trial.library && !trial.library->rejected && trial.library->stories.size()==2,"companion trial pack");
+    const auto& together=trial.library->stories[0];
+    const auto& alone=trial.library->stories[1];
+    require(together.requiresPlayer.companion==Party::required && alone.requiresPlayer.companion==Party::none &&
+        trap.requiresPlayer.companion==Party::any,"read companion conditions");
+    for (const auto state:{std::optional(true),std::optional(false),std::optional<bool>{}}) {
+        archive.reset();p=Player{};p.party=state;
+        auto s=archive.start({},2000);s.qualify(trial,p);
+        const bool with=state==std::optional(true),without=state==std::optional(false);
+        require((s.weight(together,ctx,trial)>0)==with && (s.weight(alone,ctx,trial)>0)==without,
+                "an unknown companion state hides both kinds");
+        require(start().weight(r.library->stories.back(),ctx,r)>0,"stories without the condition ignore companions");
+        p.party=!with;
+        require((s.weight(together,ctx,trial)>0)==with && (s.weight(alone,ctx,trial)>0)==without,"fixed at departure");
+        auto choice=s;
+        require(choice.resolve(together,0,true,trial)==with,"resolve checks the companion condition too");
+    }
+    archive.reset();p=Player{};
     auto bad=[&](auto mutate) {
         auto j=pack;
         mutate(j["stories"][0],j["stories"][0]["actions"][0]["lose"]);
@@ -130,6 +157,9 @@ inline void run() {
     bad([](Json& s,Json&){s["requiresPerks"]={"Kit.esp|1A","KIT.esp|00001a"};});
     bad([](Json& s,Json&){s["requiresKeywords"]={"Meters.esl|1000"};});
     bad([](Json& s,Json&){s["requiresKeywords"]=Json::array();});
+    bad([](Json& s,Json&){s["companion"]=true;});
+    bad([](Json& s,Json&){s["companion"]="any";});
+    bad([](Json& s,Json&){s["actions"][0]["companion"]="none";});
     bad([](Json&,Json& e){e["drain"][0]["amount"]=0;});
     bad([](Json&,Json& e){e["drain"][0]["amount"]=1001;});
     bad([](Json&,Json& e){e["drain"][1]["av"]="health";});
@@ -137,6 +167,6 @@ inline void run() {
     bad([](Json&,Json& e){e["equip"]["form"]="../foo.esp|A";});
     bad([](Json&,Json& e){e["equip"]["force"]=true;});
     bad([](Json&,Json& e){e["grenade"]="Kit.esp|ab";});
-    std::cout<<"PASS perk + keyword filters, ESL forms, win/loss, floors, partial equipment, pass, stale ticket, preflight, invalid JSON and unchanged PACK save\n";
+    std::cout<<"PASS perk + keyword + companion filters, ESL forms, win/loss, floors, partial equipment, pass, stale ticket, preflight, invalid JSON and unchanged PACK save\n";
 }
 } // namespace effect_tests

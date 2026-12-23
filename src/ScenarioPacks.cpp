@@ -222,7 +222,7 @@ struct Pack {
     Story story(const Json& j) {
         unresolved=false;
         keys(j,{"id","title","text","kind","gate","worldspace","level","weight","danger","actions",
-                "cooldownHours","once","followUp","requiresPerks","requiresKeywords"});
+                "cooldownHours","once","followUp","requiresPerks","requiresKeywords","companion"});
         current=id+"/"+token(need(j,"id"),"story id");
         require(edges.emplace(current,std::set<std::string>{}).second,"duplicate story id "+current);
         Story s;
@@ -240,6 +240,8 @@ struct Pack {
         std::set<std::string> seen;
         conditions(j,"requiresPerks",s.requiresPlayer.perks,seen);
         conditions(j,"requiresKeywords",s.requiresPlayer.keywords,seen);
+        if(j.contains("companion"))s.requiresPlayer.companion=symbol<Party>(j.at("companion"),"companion",{
+            {"required",Party::required},{"none",Party::none}});
         s.level=number(j,"level",1,100,1);
         s.weight=number(j,"weight",1,10,1);
         s.cooldown=number(j,"cooldownHours",0,maxCooldownHours,-1);

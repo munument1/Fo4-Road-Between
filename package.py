@@ -94,7 +94,7 @@ f4se_files={"F4SE/Plugins/RoadsBetweenFO4."+x for x in ["dll","ini"]}
 f4se_files.update(translate.TRANSLATIONS+code+".json" for code in ("en","ko"))
 require({k for k in mod if k.startswith("F4SE/")}==f4se_files,"Package allow-list")
 mod[docs+"QuickStart.json"]=root/"examples"/"QuickStart.template"
-author_files=[root/"tools"/name for name in ("FieldTrial.json","ModTrap.json","scenario-pack.schema.json")]
+author_files=[root/"tools"/name for name in ("FieldTrial.json","ModTrap.json","CompanionTrial.json","scenario-pack.schema.json")]
 for page in author_files:mod[docs+page.name]=page
 meta["mod"]=archive("FusionMap-MO2",mod)
 packs=[root/"examples"/f for f in ("MileSixRadio.json","Turnpike.json")]

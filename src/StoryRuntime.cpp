@@ -26,6 +26,22 @@ constexpr Form supplies[]={
     {0x0C1897,kAMMO}, {0x01F276,kAMMO}
 };
 static_assert(std::size(supplies)==Inventory{}.size());
+// The test behind the game's own GetPlayerFollowers, which the walking script
+// uses to bring companions along. A teammate told to wait does not follow.
+bool follows(const RE::Actor& actor,const RE::PlayerCharacter& player) {
+    const auto* process=actor.currentProcess;
+    if (!process) return false;
+    constexpr std::uint32_t playerFollower=1u<<4; // package flag "treat as player follower"
+    constexpr std::int32_t followProcedure=0x2b;  // keeps its subject in followTarget instead
+    const auto& current=process->currentPackage;
+    if (const auto* package=current.package) {
+        if (current.modifiedPackageFlag&playerFollower) return true;
+        const auto type=static_cast<RE::PTYPE>(package->data.packType);
+        if (((type==RE::PTYPE::kFollow && package->procedureType.underlying()!=followProcedure) ||
+             type==RE::PTYPE::kAccompany) && process->target.get().get()==&player) return true;
+    }
+    return process->followTarget.get().get()==&player;
+}
 class Backpack final : public Account {
     RE::PlayerCharacter* player=RE::PlayerCharacter::GetSingleton();
     RE::TESBoundObject* resolve(Supply item) const {
@@ -68,6 +84,21 @@ public:
     bool keyword(Id id) const override {
         auto* k=form<RE::BGSKeyword>(id);
         return k && static_cast<const RE::IKeywordFormBase&>(*player).HasKeyword(k);
+    }
+    std::optional<bool> accompanied() const override {
+        const auto* lists=RE::ProcessLists::GetSingleton();
+        if (!lists || !player || player->IsDead(false)) return {};
+        // Someone who fell behind can be in a lower list and still arrives with the player.
+        for (const auto* list:{&lists->highActorHandles,&lists->middleHighActorHandles,
+                               &lists->middleLowActorHandles,&lists->lowActorHandles})
+            for (const auto& handle:*list) {
+                const auto actor=handle.get();
+                if (!actor || actor.get()==player || actor->IsDeleted() || actor->IsDisabled() ||
+                    actor->IsDead(false) || !follows(*actor,*player)) continue;
+                spdlog::info("Road stories: {:08X} is following",actor->GetFormID());
+                return true;
+            }
+        return false;
     }
     int owned(Id id) const override {
         auto* item=gear(id);

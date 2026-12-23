@@ -6,6 +6,8 @@ Fusion Map 3.1.0은 3.0.0과 그리기 코드가 같지만 `UiState`의 월드 �
 
 도보 도착 시 `BringFollowers`가 따라오던 동료를 플레이어 위치로 옮긴다. 탑승 이동은 게임의 빠른 이동을 그대로 쓴다.
 
+시나리오의 `companion` 조건은 `StoryRuntime.cpp`의 `follows`가 판정한다. AE 1.11.240의 `Game.GetPlayerFollowers`가 쓰는 판정과 같은 규칙을 CommonLibF4 필드로 옮긴 것이며 고정 주소는 없다. OG 1.10.163에서는 게임 안에서 확인해야 한다. 동료를 찾으면 로그에 `Road stories: XXXXXXXX is following`이 남는다. 동행, 기다리게 함, 도그밋, 혼자인 경우를 `CompanionTrial.json`으로 확인한다.
+
 확인할 로그는 `Confirmed Fusion Map 03010000 (3.1 layout, world +190)`이다.
 
 ## 1.3.0 · Fusion 업데이트 확인

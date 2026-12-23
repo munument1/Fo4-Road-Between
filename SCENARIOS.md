@@ -48,7 +48,7 @@ Limits are 128 files, 256 KiB each, 4 MiB combined, 1,024 active stories and 4,0
 
 ## Player conditions and outcomes
 
-These optional fields use schema 1 in Roads Between FO4 1.3.0 and Roads Between Framework 0.6.0. An older reader rejects unknown fields. Tell players which edition and version your pack needs.
+These optional fields use schema 1 in Roads Between FO4 1.3.0 and Roads Between Framework 0.6.0. An older reader rejects unknown fields. Tell players which edition and version your pack needs. The `companion` condition needs Roads Between FO4 1.3.1. Framework 0.6.0 and the checker in its Author Kit reject packs that use it.
 
 **Try it.** Copy [FieldTrial.json](FieldTrial.json) to `F4SE/Plugins/RoadsBetweenFramework/Scenarios/` and plan a new trip. It uses the first Locksmith perk, the player’s own PlayerKeyword, a tire iron and a gas mask from Fallout4.esm. It enters the normal pool and can occur once. [ModTrap.json](ModTrap.json) is an inactive template. Replace every placeholder with a real file and local form ID, choose unique pack and story IDs, then set `enabled` to true. Leave the schema in your editor folder.
 
@@ -57,6 +57,8 @@ These optional fields use schema 1 in Roads Between FO4 1.3.0 and Roads Between 
 Set `"requiresPerks": ["Fallout4.esm|0523FF"]` and `"requiresKeywords": ["Fallout4.esm|099306"]` on the story, beside `actions`. Each optional list takes 1–8 distinct forms. **All** listed conditions must hold at departure. A perk needs a positive rank in the named PERK record. Use the exact rank record you intend. A KYWD check asks the player actor directly. It does not search the backpack or iterate through worn items. Omit a list to leave it unrestricted.
 
 Use the original plugin filename plus a nonzero local hex ID of 1–6 digits, up to FFF for light plugins. Leave off `0x` and the runtime index. A missing plugin in these new fields, an invalid record type, a missing owned-only item or a resource the engine cannot read excludes that story, including when only one branch needs it. Explicit `requiresPlugins` and `worldspace` dependencies still apply to the entire pack. Malformed JSON, duplicate resources, out-of-range IDs and unsupported fields reject the pack.
+
+`"companion": "required"` offers the story only while someone follows you, and `"companion": "none"` only while you travel alone. Omit the field if it does not matter. It is checked once at departure and holds for that trip. Anyone currently following the player counts, including Dogmeat, modded companions and quest followers. A companion told to wait does not. You cannot ask for a particular companion, so keep names out of the text. [CompanionTrial.json](CompanionTrial.json) has one story of each kind, ready to copy into the scenario folder.
 
 ### What happens after a roll
 

@@ -75,8 +75,10 @@ struct Extras {
     std::array<Drain,4> drain{};
     bool empty() const {return !equip && !drain[0].amount;}
 };
+enum class Party {any,required,none};
 struct Requirements {
     std::array<Id,8> perks{},keywords{};
+    Party companion=Party::any;
     bool missing{};
 };
 enum class Payment {none,paid,shortfall,reverted,conflict,partial};
@@ -88,6 +90,8 @@ struct Account {
     // Older hosts have no access to player forms and must not offer restricted stories.
     virtual bool perk(Id) const {return false;}
     virtual bool keyword(Id) const {return false;}
+    // Whether anyone follows the player. Empty if the host cannot tell.
+    virtual std::optional<bool> accompanied() const {return {};}
     virtual int owned(Id) const {return -1;}
     virtual bool grant(Id) {return false;}
     virtual bool equip(Id) {return false;}
