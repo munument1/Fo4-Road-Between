@@ -131,8 +131,9 @@ inline void run() {
         return loadPacks(own,files);
     }();
     require(trial.library && !trial.library->rejected && trial.library->stories.size()==2,"companion trial pack");
-    const auto& together=trial.library->stories[0];
-    const auto& alone=trial.library->stories[1];
+    // Stories are kept in ID order, not file order.
+    const auto& alone=trial.library->stories[0];
+    const auto& together=trial.library->stories[1];
     require(together.requiresPlayer.companion==Party::required && alone.requiresPlayer.companion==Party::none &&
         trap.requiresPlayer.companion==Party::any,"read companion conditions");
     for (const auto state:{std::optional(true),std::optional(false),std::optional<bool>{}}) {
