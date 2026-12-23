@@ -1,6 +1,6 @@
-# Roads Between Framework 0.6.1
+# Roads Between Framework 0.6.2
 
-## 0.6.1
+## 0.6.2
 
 도보 여행이 끝나면 도그밋을 포함해 따라오던 동료도 함께 도착합니다. 목적지 도착, 중간 정지, 조우에 모두 적용됩니다. 기다리라고 한 동료는 제자리에 남습니다. `Scripts/RBFVanillaJourney.pex`도 반드시 함께 업데이트하세요.
 

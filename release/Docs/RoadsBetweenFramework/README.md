@@ -1,6 +1,6 @@
-# Roads Between Framework 0.6.1
+# Roads Between Framework 0.6.2
 
-## 0.6.1
+## 0.6.2
 
 Companions who are following you, including Dogmeat, now arrive with you whenever a trip on foot ends: at the destination, at a stop, or at an encounter. Companions told to wait stay where they are. Update `Scripts/RBFVanillaJourney.pex` together with the rest of the mod.
 
