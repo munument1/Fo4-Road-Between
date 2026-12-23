@@ -1,0 +1,64 @@
+name: Companion condition
+on:
+  push:
+    branches: [framework-0.6.2-test]
+permissions:
+  contents: read
+env:
+  XMAKE_COLORTERM: nocolor
+  XMAKE_STATS: n
+jobs:
+  framework:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: fusion-map-3.1, path: native}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: fusion130}
+      - run: ci/xmake.ps1
+      - name: Example packs
+        run: |
+          New-Item -ItemType Directory packs | Out-Null
+          Copy-Item release/Docs/RoadsBetweenFramework/*.json, author-kit/Examples/*.json packs
+          Remove-Item packs/scenario-pack.schema.json
+      - name: Released framework connection points
+        run: python ci/step.py connection python companion/tests/connection.py ci/release/RoadsBetweenFramework.dll packs
+      - name: Build
+        working-directory: companion
+        run: |
+          $env:RB_COMMONLIBF4 = "$env:GITHUB_WORKSPACE/native/vendor/commonlibf4".Replace('\','/')
+          $env:RB_STORIES = "$env:GITHUB_WORKSPACE/fusion130/src".Replace('\','/')
+          python ../ci/step.py configure xmake f -y -p windows -a x64 -m releasedbg
+          if ($LASTEXITCODE) { exit 1 }
+          python ../ci/step.py build xmake build -y -a
+          exit $LASTEXITCODE
+      - name: Bridge on the released framework
+        run: python ci/step.py bridge python companion/tests/run.py ci/release/RoadsBetweenFramework.dll packs
+      - name: Same tests with the packaged plugin
+        run: |
+          Copy-Item ci/release/RoadsBetweenFrameworkCompanion.dll companion/build/windows/x64/releasedbg/ -Force
+          python ci/step.py packaged python companion/tests/run.py ci/release/RoadsBetweenFramework.dll packs
+          exit $LASTEXITCODE
+  fusion:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: fusion-map-3.1, path: native}
+      - run: ci/xmake.ps1
+      - name: Build
+        working-directory: native
+        run: |
+          python ../ci/step.py configure xmake f -y -p windows -a x64 -m releasedbg
+          if ($LASTEXITCODE) { exit 1 }
+          python ../ci/step.py build xmake build -y rbtest
+          exit $LASTEXITCODE
+      - name: Scenario tests
+        working-directory: native
+        run: python ../ci/step.py stories build/windows/x64/releasedbg/rbtest.exe --stories
+      - name: Main tests
+        working-directory: native
+        run: python ../ci/step.py main build/windows/x64/releasedbg/rbtest.exe
