@@ -1,4 +1,4 @@
-# Roads Between FO4 1.3.0
+# Roads Between FO4 1.3.1
 
 **시나리오 제작자**는 퍽과 플레이어 키워드로 등장 조건을 정하고, 성공과 실패에 따라 다른 모드의 무기·방어구를 착용시키거나 체력·AP·사용자 정의 자원을 소모할 수 있습니다. [자물쇠공 예제](FieldTrial.json)는 본편만으로 작동하도록 작성했습니다. [다른 모드용 양식](ModTrap.json)은 기본으로 꺼져 있습니다. [제작 가이드](SCENARIOS.ko.md)를 확인한 뒤 필요한 파일만 복사하세요.
 
@@ -25,8 +25,8 @@
 1. 게임 실행 파일의 버전에 맞는 [F4SE](https://f4se.silverlock.org/)와 [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327)를 설치합니다. 아래 두 조합만 지원합니다.
    - OG **1.10.163.0**은 F4SE **0.6.23**과 `version-1-10-163-0.bin`을 사용합니다.
    - AE **1.11.240.0**은 F4SE **0.7.9**와 `version-1-11-240-0.bin`을 사용합니다.
-2. [Fusion Framework](https://www.nexusmods.com/fallout4/mods/111399)와 [Fusion Map](https://www.nexusmods.com/fallout4/mods/112136)의 버전을 맞춰 설치합니다. 기준 조합은 두 파일 모두 2.2.0 또는 두 파일 모두 3.0.0입니다.
-3. MO2에서 `RoadsBetweenFO4-1.3.0-FusionMap-MO2.zip`으로 이전 본편을 완전히 교체합니다. 이전 설치 폴더에 직접 저장한 `Travel.ini`와 `Translations/custom.json`이 있다면 먼저 따로 보관하세요. 수동 설치 시 `F4SE`, `Scripts`를 게임의 `Data` 아래에 둡니다. DLL, `RoadsBetweenJourney.pex`와 두 언어의 JSON이 모두 필요합니다. 별도 ESP는 없습니다.
+2. [Fusion Framework](https://www.nexusmods.com/fallout4/mods/111399)와 [Fusion Map](https://www.nexusmods.com/fallout4/mods/112136)의 버전을 맞춰 설치합니다. 기준 조합은 두 파일 모두 2.2.0, 3.0.0 또는 3.1.0입니다.
+3. MO2에서 `RoadsBetweenFO4-1.3.1-FusionMap-MO2.zip`으로 이전 본편을 완전히 교체합니다. 이전 설치 폴더에 직접 저장한 `Travel.ini`와 `Translations/custom.json`이 있다면 먼저 따로 보관하세요. 수동 설치 시 `F4SE`, `Scripts`를 게임의 `Data` 아래에 둡니다. DLL, `RoadsBetweenJourney.pex`와 두 언어의 JSON이 모두 필요합니다. 별도 ESP는 없습니다.
 4. 구버전의 Roads Between 전용 MCM 한글 패치는 끕니다. 본편에 한국어가 포함되어 있습니다. 이 모드에는 MCM이 필요 없으며 다른 모드의 MCM은 그대로 두세요.
 
 1.0.0에서 업데이트할 때는 진행 중인 여행을 먼저 끝내고 기존 세이브와 같은 이름의 `.f4se` 파일을 함께 보관하세요. 처음에는 이야기 기록이 비어 있습니다. 새 설정은 기본값으로 시작하고 직접 저장한 값은 유지됩니다.
@@ -115,7 +115,7 @@ iUnits=1
 
 ## Fusion Vehicles로 여행하기
 
-[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130)는 선택 사항입니다. 2.2.0과 3.0.0 배포 파일을 기준으로 합니다. 3.0.0 압축본의 차량 DLL은 내부 버전이 3.0.1입니다. 운전석이나 조종석에 탑승한 후 **F8**로 새 경로를 선택하세요. 목적지 선택 뒤 탈것을 바꾸거나 내렸다면 다시 선택해야 합니다.
+[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130)는 선택 사항입니다. 2.2.0, 3.0.0, 3.1.0 배포 파일을 기준으로 합니다. 3.0.0 압축본의 차량 DLL은 내부 버전이 3.0.1입니다. 운전석이나 조종석에 탑승한 후 **F8**로 새 경로를 선택하세요. 목적지 선택 뒤 탈것을 바꾸거나 내렸다면 다시 선택해야 합니다.
 
 | 출발 상태 | 지도 표시 | 여행 도중 조우 |
 |---|---|---|

@@ -100,9 +100,11 @@ struct Graphics {
     void (*polyline)(void*,const Pixel*,int,unsigned,int,float){};
     void (*fill)(void*,const Pixel&,float,unsigned,int){};
     void (*ring)(void*,const Pixel&,float,unsigned,int,float){};
+    std::size_t world{}; // UiState::world, differs between Fusion Map releases
     bool resolve(HMODULE lib,std::uintptr_t base,const compat::MapBuild& build) {
         original=std::bit_cast<decltype(original)>(base+build.drawRoutes);
         project=std::bit_cast<decltype(project)>(base+build.mapToScreen);
+        world=build.uiWorld;
         auto symbol=[&]<class T>(T& slot,const char* name) {
             slot=std::bit_cast<T>(GetProcAddress(lib,name));
             return slot!=nullptr;
@@ -151,8 +153,8 @@ struct Canvas {
     }
     void draw(void* list,Block ui,Block model,float markerSize,const Preview& preview) {
         // UiState::view starts at 0. These are the current frame's WorldState and NukeTargetingState.
-        if (!list || !accessible(ui,0x170) || !accessible(model,0xc8)) return;
-        const auto world=field<Block>(ui,0x168),nuke=field<Block>(model,0xc0);
+        if (!list || !accessible(ui,gfx.world+sizeof(Block)) || !accessible(model,0xc8)) return;
+        const auto world=field<Block>(ui,gfx.world),nuke=field<Block>(model,0xc0);
         if (!accessible(world,0x188) || !accessible(nuke,1) || field<unsigned char>(nuke,0)) return;
         const auto& editor=*reinterpret_cast<const std::string*>(world+0x20);
         if (editor.empty() || editor.size()>1024 || editor.size()>editor.capacity() ||
@@ -296,7 +298,7 @@ bool install() {
     FlushInstructionCache(GetCurrentProcess(),reinterpret_cast<void*>(call),sizeof(instruction));
     if (!ok) spdlog::warn("Map call site protection change failed");
     if (REL::ASM::CALL5::TARGET(call)!=destination) return false;
-    spdlog::info("Confirmed Fusion Map {:08X} ({} layout) / Framework {:08X} draw and projection",version[1],build->layout,fw[1]);
+    spdlog::info("Confirmed Fusion Map {:08X} ({} layout, world +{:X}) / Framework {:08X} draw and projection",version[1],build->layout,build->uiWorld,fw[1]);
     return true;
 }
 void publish(Id sequence,std::vector<Layer> layers,std::vector<Vec> path,bool marker) {

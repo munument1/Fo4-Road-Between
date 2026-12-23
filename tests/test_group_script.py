@@ -154,6 +154,7 @@ class World:
         self.player = Ref(20)
         self.quest = Ref(800)
         self.actors, self.markers = [], []
+        self.party = [Ref(700, (50., 0., 0.)), Ref(701, (-80., 0., 0.))]
         self.parked = points(n, 1120)
         self.answer = None
         self.live, self.busy = True, False
@@ -199,6 +200,10 @@ class World:
             return Ref(args[0])
         if method == "GetPlayer":
             return self.player
+        if method == "GetPlayerFollowers":
+            # Read before departure and only on foot. The engine moves followers on rides.
+            assert not self.ride and not self.moved
+            return list(self.party)
         if method == "FastTravel":
             assert self.ride and args[0] is self.trip_anchor
             self.player.pos = args[0].pos
@@ -293,6 +298,10 @@ class World:
             bases, coords, 50 if self.n else 0, hostile, attack, hit, False, self.ride)
         assert all(m.deleted for m in self.markers)
         assert self.moved <= 1 and abs(self.hours - (0 if self.ride else self.moved * 0.2)) < 0.0001
+        # Followers arrive with a walking player, whatever happens at the stop.
+        came = self.moved and not self.ride
+        assert [f.pos for f in self.party] == (
+            [self.player.pos] * 2 if came else [(50., 0., 0.), (-80., 0., 0.)]), self.fault
         if self.fault:
             assert all(a.deleted and not a.fights and a.hp == 100. for a in self.actors)
             if self.fault == "cancel":

@@ -29,12 +29,14 @@ struct Body {
 
 struct Profile {
     const char* name;
-    Body canvas,extent,world,size;
+    Body canvas,extent,world,size,routes;
     std::uint32_t extentCall,worldCall,routeCall;
 };
 constexpr Profile layouts[]={
-    {"2.2",canvas220,bounds220,editor220,dimensions220,0x3e4,0x4e5,0x711},
-    {"3.0",canvas300,bounds300,editor300,dimensions300,0x3e1,0x4e2,0x716}
+    {"2.2",canvas220,bounds220,editor220,dimensions220,routes,0x3e4,0x4e5,0x711},
+    {"3.0",canvas300,bounds300,editor300,dimensions300,routes,0x3e1,0x4e2,0x716},
+    // Same code as 3.0, but 40 bytes were added to UiState ahead of its world pointer.
+    {"3.1",canvas310,bounds310,editor310,dimensions310,routes310,0x3e1,0x4e2,0x716}
 };
 template<class T> T read(const unsigned char* p) {
     T x{};
@@ -96,11 +98,15 @@ std::optional<MapBuild> mapLayout(Bytes code,std::uint32_t base,Bytes table) {
             !img.same(img.target(canvas+layout.worldCall),layout.world)) return {};
         const auto call=canvas+layout.routeCall;
         const auto draw=img.target(call);
-        if (!img.same(draw,routes)) return {};
+        if (!img.same(draw,layout.routes)) return {};
         const auto project=img.target(draw+0x157);
         if (!img.same(project,projection) || project!=img.target(draw+0x1a1) ||
             !img.same(img.target(project+0x11,0xe9),camera)) return {};
-        match=MapBuild{layout.name,call,draw,project};
+        // lea rax,[rdx+UiState::world]. The body hash above covers the operand,
+        // so the offset always belongs to the reviewed layout it is used with.
+        const auto at=draw-base+0x1f;
+        if (std::memcmp(code.data()+at,"\x48\x8d\x82",3)) return {};
+        match=MapBuild{layout.name,call,draw,project,read<std::uint32_t>(code.data()+at+3)};
     }
     return match;
 }

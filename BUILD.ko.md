@@ -1,10 +1,18 @@
 # 빌드와 검증
 
+## 1.3.1 · Fusion Map 3.1.0과 동료 이동
+
+Fusion Map 3.1.0은 3.0.0과 그리기 코드가 같지만 `UiState`의 월드 포인터가 `0x168`에서 `0x190`으로 옮겨졌다. 지문만 추가하면 잘못된 메모리를 읽게 된다. `mapLayout`은 지문을 확인한 `DrawRoutes`의 `lea rax,[rdx+오프셋]`에서 위치를 읽어 `MapBuild::uiWorld`로 넘기고, `MapOverlay`는 그 값만 사용한다. 새 버전을 추가할 때도 이 명령을 먼저 확인한다.
+
+도보 도착 시 `BringFollowers`가 따라오던 동료를 플레이어 위치로 옮긴다. 탑승 이동은 게임의 빠른 이동을 그대로 쓴다.
+
+확인할 로그는 `Confirmed Fusion Map 03010000 (3.1 layout, world +190)`이다.
+
 ## 1.3.0 · Fusion 업데이트 확인
 
 `xmake build -y rbmapcheck` 후 `python tests/check_fusion.py FusionMap.dll FusionFramework.dll B21_Vehicles.dll`을 실행한다. DLL 경로는 해당 버전으로 바꾸고 차량은 생략해도 된다. Python pefile이 필요하다. 검사기는 설치 파일을 데이터로 읽는다. 결과 0은 정적 구조 일치, 1은 지도 구조 불일치, 2는 잘못된 입력이나 지원하지 않는 세대를 뜻한다. 실제 등록 상태, 다른 플러그인이 바꾼 코드, 좌석과 차량 처리는 실행 중에도 확인한다.
 
-참조 지도 2.2.0과 3.0.0을 보유했다면 Capstone과 pefile을 설치하고 `python tests/map_profiles.py Map220.dll Map300.dll --tester build/windows/x64/releasedbg/rbmapcheck.exe`로 참조 지문과 위치 변경, 잘못된 연결, 중복 및 잘린 입력을 검사한다. 지도 그리기 함수 전체에서 외부 상대 주소만 제외하고 패턴을 만든다. 새 레이아웃을 추가할 때는 함수 인자, 좌표계, 월드·카메라 정보와 호출 관계를 검토한 뒤에만 참조 자료를 갱신한다. 두 기준본의 DLL이나 게임 파일은 소스와 배포 파일에 넣지 않는다.
+참조 지도 2.2.0, 3.0.0, 3.1.0을 보유했다면 Capstone과 pefile을 설치하고 `python tests/map_profiles.py Map220.dll Map300.dll Map310.dll --tester build/windows/x64/releasedbg/rbmapcheck.exe`로 참조 지문과 위치 변경, 잘못된 연결, 중복 및 잘린 입력을 검사한다. 지도 그리기 함수 전체에서 외부 상대 주소만 제외하고 패턴을 만든다. 새 레이아웃을 추가할 때는 함수 인자, 좌표계, 월드·카메라 정보와 호출 관계를 검토한 뒤에만 참조 자료를 갱신한다. 세 기준본의 DLL이나 게임 파일은 소스와 배포 파일에 넣지 않는다.
 
 `python tests/audit_effects.py Fallout4.exe version-1-11-240-0.bin --records`은 본편의 예제 레코드와 장비·퍽·자원 연동 주소를 확인한다. OG는 해당 실행 파일과 1.10.163용 주소 표를 사용한다. `rbtest --stories`는 양쪽 판에 공통인 조건과 정산 검사를 포함한다. 게임 내 착용이나 지도 표시를 대신하는 검사는 아니다.
 

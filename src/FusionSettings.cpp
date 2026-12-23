@@ -179,7 +179,7 @@ void install(const std::filesystem::path& data,bool korean) {
             spec.pausesGame=true;
             spec.settingsLabel="Roads Between";
             spec.settingsCategory="Script Extender";
-            spec.settingsVersion="1.3.0";
+            spec.settingsVersion="1.3.1";
             spec.settingsReset=reset;
             auto client=std::make_unique<Page>(data,korean);
             if (ui.registerPage(*client,spec,sizeof(spec))) {

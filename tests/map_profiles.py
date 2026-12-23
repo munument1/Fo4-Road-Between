@@ -1,4 +1,4 @@
-"""Reproduce drawing fingerprints from two local reference DLLs. Does not load or patch them."""
+"""Reproduce drawing fingerprints from three local reference DLLs. Does not load or patch them."""
 import argparse
 from pathlib import Path
 import hashlib
@@ -14,6 +14,8 @@ REFS = (
      0x175510,7640,0x175c21,0x1758f4,0x1759f5,0x1730d0),
     ("300", "5b4dcd8a48f21e1134bf3de477ac2d35e0d141e8464ebbfc196904ddf2855841",
      0x17bbc0,8411,0x17c2d6,0x17bfa1,0x17c0a2,0x179800),
+    ("310", "4fbc3a064e8d9ca78b0b594d4dc085bc10351dbb52f13122d167e151ad017044",
+     0x1802e0,8411,0x1809f6,0x1806c1,0x1807c2,0x17df20),
 )
 
 def fingerprint(image, start, size):
@@ -59,7 +61,8 @@ def collect(path, ref, profiles, tester):
                                   ('projection',project,50),('camera',camera,0x1c5),
                                   ('bounds',target(bounds),756), ('editor',target(editor),1776),
                                   ('dimensions',dimensions,173)):
-            if name in ('dimensions','bounds','editor'):
+            # 3.1 moved UiState::world, which the route pass reads.
+            if name in ('dimensions','bounds','editor') or (name == 'routes' and tag == '310'):
                 name += tag
             sig = fingerprint(image,offset,length)
             if name in profiles and profiles[name] != sig:
@@ -79,11 +82,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('map220',type=Path)
     parser.add_argument('map300',type=Path)
+    parser.add_argument('map310',type=Path)
     parser.add_argument('--tester',type=Path)
     parser.add_argument('--write',action='store_true')
     args = parser.parse_args()
     profiles = {}
-    for path,ref in zip([args.map220,args.map300],REFS):
+    for path,ref in zip([args.map220,args.map300,args.map310],REFS):
         collect(path,ref,profiles,args.tester)
     out = ['// Generated from reviewed builds by tests/map_profiles.py. No game code included.']
     for name,(size,skips,digest) in profiles.items():
@@ -97,7 +101,7 @@ def main():
         header.write_text(content,encoding='utf8',newline='\n')
     if header.read_text(encoding='utf8') != content:
         raise RuntimeError('Reviewed profiles differ')
-    print('PASS two complete sets of seven layout checks')
+    print('PASS three complete sets of seven layout checks')
 
 if __name__ == '__main__':
     main()

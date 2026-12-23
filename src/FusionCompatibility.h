@@ -24,6 +24,7 @@ using Bytes=std::span<const unsigned char>;
 struct MapBuild {
     const char* layout;
     std::uint32_t canvasCall,drawRoutes,mapToScreen;
+    std::uint32_t uiWorld; // offset of UiState's current WorldState pointer
 };
 // Match only reviewed drawing layouts. Inputs are read-only, bounded PE sections.
 std::optional<MapBuild> mapLayout(Bytes text,std::uint32_t textRva,Bytes exceptionTable);

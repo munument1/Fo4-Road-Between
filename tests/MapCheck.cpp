@@ -31,8 +31,8 @@ int wmain(int argc,wchar_t** argv) try {
             std::puts("Unknown or modified Fusion Map layout. RouteLink preview only.");
             return 1;
         }
-        std::printf("PASS reviewed %s layout, map call %08X, routes %08X, projection %08X\n",
-                    hit->layout,hit->canvasCall,hit->drawRoutes,hit->mapToScreen);
+        std::printf("PASS reviewed %s layout, map call %08X, routes %08X, projection %08X, world +%X\n",
+                    hit->layout,hit->canvasCall,hit->drawRoutes,hit->mapToScreen,hit->uiWorld);
         return 0;
     }
     auto test=[&](U delta){
@@ -54,8 +54,9 @@ int wmain(int argc,wchar_t** argv) try {
     put(moved.data()+(call-base)+1,dst-(call-base)-5);
     for (U i:{0x157,0x1a1}) put(moved.data()+dst+i+1,(project-base)-dst-i-5);
     auto hit=mapLayout(moved,base,table);
-    require(hit && hit->drawRoutes==base+dst && hit->mapToScreen==project,"relocated route");
-    for (U i:{canvas+10,call,call+1,draw+12,draw+0x158,draw+0x1a2,project+3,project+0x12}) {
+    require(hit && hit->drawRoutes==base+dst && hit->mapToScreen==project &&
+        hit->uiWorld==get(text.data()+start+0x22),"relocated route");
+    for (U i:{canvas+10,call,call+1,draw+12,draw+0x22,draw+0x158,draw+0x1a2,project+3,project+0x12}) {
         text.at(i-base)^=1;
         require(!mapLayout(text,base,table),"accepted altered call or layout");
         text.at(i-base)^=1;
@@ -71,6 +72,6 @@ int wmain(int argc,wchar_t** argv) try {
     require(!mapLayout(text,base,duplicate) && !mapLayout({},base,table) &&
         !mapLayout(text,base,Bytes{table}.first(13)) && !mapLayout(Bytes{text}.first(99),base,table),
         "ambiguous or truncated input");
-    std::puts("PASS real layout, unrelated edit, moved drawing, rebased section, 8 rejected edits, duplicates and truncation");
+    std::puts("PASS real layout, unrelated edit, moved drawing, rebased section, 9 rejected edits, duplicates and truncation");
     return 0;
 } catch (const std::exception& ex) { std::fprintf(stderr,"%s\n",ex.what());return 1;}

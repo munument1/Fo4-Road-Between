@@ -265,6 +265,25 @@ Function Meet(Int ticket, Actor p, Int worldId, Form originType, ActorBase[] kin
     MetGroup(ticket, 2, refs, hit)
 EndFunction
 
+; MoveTo on the player leaves followers behind, unlike the engine's own fast travel.
+; The engine list holds companions, Dogmeat and other followers currently following.
+; Anyone told to wait or sent home is not in it and must stay where they are.
+Function BringFollowers(Actor[] party, Actor p) Global
+    If !party
+        Return
+    EndIf
+    Int idx = 0
+    While idx < party.Length
+        Actor member = party[idx]
+        If member && member != p && !member.IsDead() && !member.IsDisabled()
+            ; The player's own spot is the only point here known to be walkable.
+            ; An offset could put a follower inside a slope or a wall.
+            member.MoveTo(p, 0.0, 0.0, 0.0, true)
+        EndIf
+        idx += 1
+    EndWhile
+EndFunction
+
 Function CommitGroupRoute(Int ticket, Int worldId, Float tx, Float ty, Float tz, Int minutes, Int siteRef, Int[] actorIds, Float[] points, Int factionId, Bool hostile, Bool attack, Bool firstStrike, Bool needsEnemy, Int vehicle) Global
     If !Active(ticket)
         Return
@@ -325,6 +344,7 @@ Function CommitGroupRoute(Int ticket, Int worldId, Float tx, Float ty, Float tz,
         EndIf
     EndIf
     Int attempt = 0
+    Actor[] party
     If vehicle != 0
         ; Never move a seated player or their Havok body independently.
         ; Only the destination marker is moved. The engine and Fusion
@@ -367,6 +387,9 @@ Function CommitGroupRoute(Int ticket, Int worldId, Float tx, Float ty, Float tz,
             Return
         EndIf
     ElseIf Active(ticket) && !p.IsInCombat() && !p.IsDead()
+        ; Read this before leaving. Followers can unload once the player is gone.
+        ; Vehicle trips use the engine's fast travel, which handles followers itself.
+        party = Game.GetPlayerFollowers()
         p.MoveTo(anchor, tx - anchor.GetPositionX(), ty - anchor.GetPositionY(), tz - anchor.GetPositionZ() + 8.0, faceGroup)
     EndIf
     If vehicle == 0
@@ -375,6 +398,11 @@ Function CommitGroupRoute(Int ticket, Int worldId, Float tx, Float ty, Float tz,
             Utility.Wait(0.10)
             attempt += 1
         EndWhile
+        ; Before time passes and before any group is staged, on every kind of stop.
+        ; A late ticket does not matter here: the player has already been moved.
+        If AtPoint(p, worldId, tx, ty, tz)
+            BringFollowers(party, p)
+        EndIf
         If !Active(ticket) || !AtPoint(p, worldId, tx, ty, tz)
             CompleteRoute(ticket, -3)
             Return
