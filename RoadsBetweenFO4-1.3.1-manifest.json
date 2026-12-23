@@ -28,12 +28,12 @@
     "VERSION.dll"
   ],
   "version": "1.3.1",
-  "dll_sha256": "cf0049f8715cb309e926f20ef308be08dc0cdf2984cfd4e84520793d5c5843d9",
+  "dll_sha256": "82af0152499d5d120b652db75f04b905a284dd9ab0ce3ae8c20a2be9fad8c014",
   "script_sha256": "ca7014ca147d8e2b7801a7bfbaa8625f20436e4b2b80fc57de27df76606e8e14",
   "mod": {
     "name": "RoadsBetweenFO4-1.3.1-FusionMap-MO2.zip",
-    "bytes": 818490,
-    "sha256": "6025f415a01026f2518652a98b9a00e40ea5b2ec5213eac9a72de28a66d05789",
+    "bytes": 820702,
+    "sha256": "759be3cccb993a35063ef1983173ac625859e05072e41f25cd03183eb2a5f8da",
     "files": 24
   },
   "examples": {
@@ -50,8 +50,8 @@
   },
   "source": {
     "name": "RoadsBetweenFO4-1.3.1-source.zip",
-    "bytes": 2567974,
-    "sha256": "ef9bcf05ad8793eb9784d7298f8d661811be6b692b83f788f2d008110f44e878",
+    "bytes": 2570125,
+    "sha256": "4e94866be2da1d4dbd3e3b934efe0e1304416881022a566db717dd63dda725c5",
     "files": 2204
   }
 }
