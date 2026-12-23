@@ -158,7 +158,7 @@ void run(const wchar_t* dll,const wchar_t* docs,const wchar_t* temp) {
     bad("null",pack({{"companion",nullptr}}).dump(),"companion must be");
     bad("eight",pack({{"companion","none"},{"requiresPerks",list(8,"Fallout4.esm")}}).dump(),"at most 7");
     bad("typo",pack({{"companion","none"},{"companions","none"}}).dump(),"companions");
-    auto nested=pack({});
+    auto nested=pack(Json::object());
     nested["stories"][0]["actions"][0]["companion"]="none";
     bad("nested",nested.dump(),"companion");
     auto twice=pack({{"companion","none"}}).dump();
