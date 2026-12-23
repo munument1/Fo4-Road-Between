@@ -3,6 +3,9 @@
 #include <RE/Fallout.h>
 #include <spdlog/spdlog.h>
 #include <Windows.h>
+#include <algorithm>
+#include <span>
+#include <vector>
 
 namespace {
 // The test behind the game's own GetPlayerFollowers, which the walking script
@@ -21,10 +24,12 @@ bool follows(const RE::Actor& actor,const RE::PlayerCharacter& player) {
     }
     return process->followTarget.get().get()==&player;
 }
-std::optional<bool> accompanied() {
+// One of these NPCs, by reference or NPC record ID, or anybody if none are given.
+std::optional<bool> accompanied(std::span<const std::uint32_t> who) {
     const auto* player=RE::PlayerCharacter::GetSingleton();
     const auto* lists=RE::ProcessLists::GetSingleton();
     if (!lists || !player || player->IsDead(false)) return {};
+    std::vector<std::uint32_t> party;
     // Someone who fell behind can be in a lower list and still arrives with the player.
     for (const auto* list:{&lists->highActorHandles,&lists->middleHighActorHandles,
                            &lists->middleLowActorHandles,&lists->lowActorHandles})
@@ -32,10 +37,17 @@ std::optional<bool> accompanied() {
             const auto actor=handle.get();
             if (!actor || actor.get()==player || actor->IsDeleted() || actor->IsDisabled() ||
                 actor->IsDead(false) || !follows(*actor,*player)) continue;
-            spdlog::info("{:08X} is following",actor->GetFormID());
-            return true;
+            const auto* npc=actor->GetObjectReference();
+            party.insert(party.end(),{actor->GetFormID(),npc?npc->GetFormID():0});
         }
-    return false;
+    // Every story with the condition asks. Log only when the answer changes.
+    static std::vector<std::uint32_t> last;
+    if (party!=last) {
+        for (std::size_t i=0;i<party.size();i+=2) spdlog::info("{:08X} is following, NPC {:08X}",party[i],party[i+1]);
+        if (party.empty()) spdlog::info("Nobody is following");
+        last=party;
+    }
+    return who.empty()?!party.empty():std::ranges::any_of(who,[&](auto id) {return std::ranges::contains(party,id);});
 }
 void F4SEAPI message(F4SE::MessagingInterface::Message* msg) {
     // Every plugin is loaded by now, and no scenario has been read yet.

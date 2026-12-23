@@ -4,7 +4,7 @@
 
 Companions who are following you, including Dogmeat, now arrive with you whenever a trip on foot ends: at the destination, at a stop, or at an encounter. Companions told to wait stay where they are. Update `Scripts/RBFVanillaJourney.pex` together with the rest of the mod.
 
-Scenario packs can now set `"companion": "required"` or `"none"`, so a story appears only with a companion or only when you travel alone. [CompanionTrial.json](CompanionTrial.json) has one of each to try.
+Scenario packs can now set `"companion": "required"` or `"none"`, so a story appears only with a companion or only when you travel alone. They can also name particular companions by form ID. [CompanionTrial.json](CompanionTrial.json) has examples to try.
 
 The new condition comes from a second file, `F4SE/Plugins/RoadsBetweenFrameworkCompanion.dll`. Without it, everything else still works, but packs that use `companion` are skipped. `RoadsBetweenFramework.dll` is the unchanged 0.6.0 build and still reports version 0.6.0. Look for `Companion condition is ready` in `Documents/My Games/Fallout4/F4SE/RoadsBetweenFrameworkCompanion.log`.
 
