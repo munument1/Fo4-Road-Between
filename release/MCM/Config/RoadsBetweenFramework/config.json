@@ -1,0 +1,320 @@
+{
+  "modName": "RoadsBetweenFramework",
+  "displayName": "Roads Between Framework",
+  "minMcmVersion": 4,
+  "content": [
+    {
+      "type": "section",
+      "text": "Roads Between Framework"
+    },
+    {
+      "type": "text",
+      "text": "Choose your settings here. Changes apply when you plan a new route with F8."
+    },
+    {
+      "id": "bUseJson:General",
+      "type": "switcher",
+      "text": "Use the settings JSON instead",
+      "help": "When on, F4SE/Plugins/RoadsBetweenFramework.json replaces all MCM values. Scenario files always use the same folder.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "type": "text",
+      "text": "F8 plans a route. F7 previews it. Press F6 twice to travel to a discovered marker."
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Travel",
+      "content": [
+        {
+          "type": "section",
+          "text": "Travel"
+        },
+        {
+          "id": "bEnableTravel:Travel",
+          "text": "Enable map travel",
+          "type": "switcher",
+          "help": "Allow journeys to discovered locations. When off, F8 and F7 still plan and preview routes.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bFollowRoute:Travel",
+          "text": "Follow the route",
+          "type": "switcher",
+          "help": "Keep the moving marker in view during map travel.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bAdvanceTime:Travel",
+          "text": "Advance game time",
+          "type": "switcher",
+          "help": "Apply the walking time and encounter delays when you arrive or stop.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bMetric:Travel",
+          "text": "Use metric distances",
+          "type": "switcher",
+          "help": "Show metres and kilometres. Turn off for miles.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "iWalkingKph:Travel",
+          "text": "Walking speed (km/h)",
+          "type": "slider",
+          "help": "Changes the estimated game time. The default pace is 4 km/h.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 8,
+            "step": 1
+          }
+        },
+        {
+          "id": "iAnimationPercent:Travel",
+          "text": "Map playback speed (%)",
+          "type": "slider",
+          "help": "Changes the time spent watching travel. Game time is unchanged.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 400,
+            "step": 1
+          }
+        },
+        {
+          "id": "bLowIntelligenceDetours:Travel",
+          "text": "Wrong turns at low Intelligence",
+          "type": "switcher",
+          "help": "At INT 1, 2 or 3, try a longer route on 45%, 30% or 15% of journeys.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Encounters",
+      "content": [
+        {
+          "type": "section",
+          "text": "Encounters"
+        },
+        {
+          "id": "iEncounterLimit:Encounters",
+          "text": "Encounters per trip",
+          "type": "slider",
+          "help": "Maximum number of stops. Zero disables all encounters, including vanilla sites.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 12,
+            "step": 1
+          }
+        },
+        {
+          "id": "iEncounterChance:Encounters",
+          "text": "Extra encounter chance (%)",
+          "type": "slider",
+          "help": "Chance per opportunity along the route. Vanilla encounter sites have their own switch.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "id": "iHostileChance:Encounters",
+          "text": "Hostile group chance (%)",
+          "type": "slider",
+          "help": "Chance of a hostile group on a regular encounter roll. At 100%, regular encounters are exclusively hostile.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "id": "iFriendlyChance:Encounters",
+          "text": "Friendly group chance (%)",
+          "type": "slider",
+          "help": "Chance of a friendly group after the hostile roll misses. At 100%, there are no written encounters.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "id": "iDifficulty:Encounters",
+          "text": "SPECIAL check difficulty",
+          "type": "stepper",
+          "help": "Easy adds 15 percentage points. Hard subtracts 15 points.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Easy",
+              "Standard",
+              "Hard"
+            ]
+          }
+        },
+        {
+          "id": "iIdentifyPerception:Encounters",
+          "text": "Perception to identify a group",
+          "type": "slider",
+          "help": "Required Perception to identify the group and its size.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 15,
+            "step": 1
+          }
+        },
+        {
+          "id": "bUnknownGroups:Encounters",
+          "text": "Hide intent at low Perception",
+          "type": "switcher",
+          "help": "Below the identification threshold, you cannot tell friends from foes. Attacking always starts a fight.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bVanillaEncounterSites:Encounters",
+          "text": "Vanilla encounter sites",
+          "type": "switcher",
+          "help": "Offer a chance to investigate nearby encounter triggers. Fallout 4 decides whether a quest starts.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bLocalGroups:Encounters",
+          "text": "Local groups on custom maps",
+          "type": "switcher",
+          "help": "Look for suitable local NPCs on maps added by other mods.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Roadside stories",
+      "content": [
+        {
+          "type": "section",
+          "text": "Roadside stories"
+        },
+        {
+          "id": "bStories:Stories",
+          "text": "Enable written stories",
+          "type": "switcher",
+          "help": "Use the built-in catalogue and eligible custom packs. Turn off to keep only three simple roadside events.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bFollowUps:Stories",
+          "text": "Follow-up encounters",
+          "type": "switcher",
+          "help": "Remember leads between trips and let them appear in later journeys.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bStoryCombat:Stories",
+          "text": "Stories with combat",
+          "type": "switcher",
+          "help": "Allow stories with a possible fight. Regular hostile groups use the Encounters page.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "iStoryCooldownHours:Stories",
+          "text": "Repeat delay (game hours)",
+          "type": "slider",
+          "help": "Wait before the same story can appear again. A pack may specify its own repeat delay.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 168,
+            "step": 1
+          }
+        },
+        {
+          "id": "iStoryPriority:Stories",
+          "text": "Prefer a story (%)",
+          "type": "slider",
+          "help": "Prefer a story on one successful opportunity. Both group chances must be below 100%.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Custom scenarios",
+      "content": [
+        {
+          "type": "section",
+          "text": "Custom scenarios"
+        },
+        {
+          "id": "bCustomStories:Packs",
+          "text": "Load JSON scenario packs",
+          "type": "switcher",
+          "help": "Read loose JSON packs when planning with F8. Enable written stories on the Roadside stories page.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "iCustomStoryChance:Packs",
+          "text": "Custom share of stories (%)",
+          "type": "slider",
+          "help": "When both pools have eligible stories, choose a custom story this often. At 100%, eligible packs take priority. Zero disables them.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "type": "section",
+          "text": "Adding stories"
+        },
+        {
+          "type": "text",
+          "text": "Install loose .json files in Data/F4SE/Plugins/RoadsBetweenFramework/Scenarios/ and plan again with F8."
+        },
+        {
+          "type": "text",
+          "text": "For testing, set encounter chance, story priority and custom share to 100%. Both group chances must stay below 100%."
+        }
+      ]
+    }
+  ]
+}

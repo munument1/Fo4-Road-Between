@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "rb-field-trial",
+  "name": "The locksmith's locker",
+  "stories": [
+    {
+      "id": "locker",
+      "title": "A hiss behind the lock",
+      "kind": "hazard",
+      "once": true,
+      "requiresPerks": ["Fallout4.esm|0523FF"],
+      "requiresKeywords": ["Fallout4.esm|099306"],
+      "text": "Someone threaded copper wire through the lock of a highway maintenance locker. A gas mask hangs from the handle. A tire iron glints behind the grille.",
+      "actions": [
+        {
+          "label": "Pick the lock and cut the wire",
+          "stat": "AGI",
+          "minutes": 3,
+          "win": {
+            "text": "You catch the wire before it pulls tight. You take the tire iron and sling it over your shoulder.",
+            "equip": {"form": "Fallout4.esm|185D25", "addIfMissing": true}
+          },
+          "lose": {
+            "text": "The wire snaps. You grab the gas mask, but a lungful of fumes leaves you coughing.",
+            "equip": {"form": "Fallout4.esm|1184C1", "addIfMissing": true},
+            "drain": [{"av": "health", "amount": 10}, {"av": "ap", "amount": 20}]
+          }
+        }
+      ]
+    }
+  ]
+}

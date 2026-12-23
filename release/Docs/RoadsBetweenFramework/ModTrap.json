@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "rb-mod-trap",
+  "name": "Mod resource and equipment template",
+  "enabled": false,
+  "stories": [
+    {
+      "id": "junction",
+      "kind": "hazard",
+      "title": "A humming junction box",
+      "text": "A battery pack hangs from a live cable. Try to free it?",
+      "requiresPerks": ["YourGear.esp|800"],
+      "requiresKeywords": ["YourGear.esp|801"],
+      "actions": [
+        {
+          "label": "Disconnect the battery",
+          "stat": "INT",
+          "win": {
+            "text": "The cable comes loose. The pack fits your harness.",
+            "equip": {"form": "YourGear.esp|802"}
+          },
+          "lose": {
+            "text": "A surge tears through your suit. The emergency mask drops into place.",
+            "equip": {"form": "YourGear.esp|803"},
+            "drain": [
+              {"av": "health", "amount": 8},
+              {"av": "ap", "amount": 12},
+              {"av": "YourMeters.esl|810", "amount": 5}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
