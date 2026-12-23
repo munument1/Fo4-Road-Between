@@ -25,6 +25,8 @@ jobs:
           Remove-Item packs/scenario-pack.schema.json
       - name: Released framework connection points
         run: python ci/step.py connection python companion/tests/connection.py ci/release/RoadsBetweenFramework.dll packs
+      - name: Author Kit checker
+        run: python ci/step.py checker python ci/checker.py ci/release/RBF-Check.exe packs
       - name: Build
         working-directory: companion
         run: |
