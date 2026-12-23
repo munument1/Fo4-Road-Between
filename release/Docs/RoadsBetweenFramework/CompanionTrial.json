@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "rb-companion-trial",
+  "name": "Companion condition trial",
+  "stories": [
+    {
+      "id": "second-pair-of-hands",
+      "title": "A second pair of hands",
+      "text": "A tipped handcart blocks the shoulder. It will take two to lift it. Your companion already has a grip on one side.",
+      "companion": "required",
+      "actions": [
+        {
+          "label": "Lift together",
+          "minutes": 2,
+          "win": {"text": "The cart rolls upright. A few caps were stuck under the axle.", "gain": ["caps", 6]}
+        }
+      ]
+    },
+    {
+      "id": "only-your-footsteps",
+      "title": "Only your footsteps",
+      "text": "With nobody beside you, the road is quiet enough to hear water dripping in a culvert.",
+      "companion": "none",
+      "actions": [
+        {
+          "label": "Follow the sound",
+          "minutes": 2,
+          "win": {"text": "A sealed bottle bobs in the runoff.", "gain": ["water", 1]}
+        }
+      ]
+    }
+  ]
+}

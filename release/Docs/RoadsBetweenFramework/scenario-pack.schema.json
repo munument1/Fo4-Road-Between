@@ -112,6 +112,7 @@
         "worldspace": {"$ref": "#/$defs/form"},
         "requiresPerks": {"$ref": "#/$defs/forms"},
         "requiresKeywords": {"$ref": "#/$defs/forms"},
+        "companion": {"enum": ["required", "none"]},
         "level": {"type": "integer", "minimum": 1, "maximum": 100, "default": 1},
         "weight": {"type": "integer", "minimum": 1, "maximum": 10, "default": 1},
         "cooldownHours": {"type": "integer", "minimum": 0, "maximum": 168},

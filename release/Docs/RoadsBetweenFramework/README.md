@@ -4,7 +4,9 @@
 
 Companions who are following you, including Dogmeat, now arrive with you whenever a trip on foot ends: at the destination, at a stop, or at an encounter. Companions told to wait stay where they are. Update `Scripts/RBFVanillaJourney.pex` together with the rest of the mod.
 
-The DLL is the unchanged 0.6.0 build and still reports version 0.6.0.
+Scenario packs can now set `"companion": "required"` or `"none"`, so a story appears only with a companion or only when you travel alone. [CompanionTrial.json](CompanionTrial.json) has one of each to try.
+
+The new condition comes from a second file, `F4SE/Plugins/RoadsBetweenFrameworkCompanion.dll`. Without it, everything else still works, but packs that use `companion` are skipped. `RoadsBetweenFramework.dll` is the unchanged 0.6.0 build and still reports version 0.6.0. Look for `Companion condition is ready` in `Documents/My Games/Fallout4/F4SE/RoadsBetweenFrameworkCompanion.log`.
 
 **Scenario authors** can require player perks and keywords, equip another mod’s weapon or armour, or drain health, AP and custom resources on either outcome. [FieldTrial.json](FieldTrial.json) is a playable locksmith encounter. [ModTrap.json](ModTrap.json) is a disabled template with placeholder form IDs. Read [the author guide](SCENARIOS.md#player-conditions-and-outcomes) before installing either file.
 
@@ -21,7 +23,7 @@ Install the **OG-AE Travel MO2** ZIP as one mod in a separate profile with the s
 | OG 1.10.163.0 | 0.6.23 | version-1-10-163-0.bin |
 | AE 1.11.240.0 | 0.7.9 | version-1-11-240-0.bin |
 
-Other runtimes, including 1.10.980 and 1.10.984, are unsupported. Launch with F4SE. Keep the DLL, settings JSON, Scripts/RBFVanillaJourney.pex and MCM/Config files together. Mod Configuration Menu (MCM) is optional. No ESP, interface replacement, HUDFramework or Fusion component is required. This edition supports walking and keyboard input. The interface is in English.
+Other runtimes, including 1.10.980 and 1.10.984, are unsupported. Launch with F4SE. Keep both DLLs, the settings JSON, Scripts/RBFVanillaJourney.pex and MCM/Config files together. Mod Configuration Menu (MCM) is optional. No ESP, interface replacement, HUDFramework or Fusion component is required. This edition supports walking and keyboard input. The interface is in English.
 
 ## How to travel
 

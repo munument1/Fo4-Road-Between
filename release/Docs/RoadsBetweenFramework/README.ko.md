@@ -4,7 +4,9 @@
 
 도보 여행이 끝나면 도그밋을 포함해 따라오던 동료도 함께 도착합니다. 목적지 도착, 중간 정지, 조우에 모두 적용됩니다. 기다리라고 한 동료는 제자리에 남습니다. `Scripts/RBFVanillaJourney.pex`도 반드시 함께 업데이트하세요.
 
-DLL은 0.6.0 빌드 그대로이며 버전도 0.6.0으로 표시됩니다.
+시나리오 팩의 사건에 `"companion": "required"` 또는 `"none"` 조건을 쓸 수 있습니다. 동료가 있을 때만, 또는 혼자일 때만 등장하는 사건을 만들 수 있습니다. [CompanionTrial.json](CompanionTrial.json)에 하나씩 들어 있습니다.
+
+새 조건은 함께 설치되는 `F4SE/Plugins/RoadsBetweenFrameworkCompanion.dll`이 처리합니다. 이 파일이 없어도 나머지 기능은 그대로 작동하지만 `companion`을 쓴 팩은 건너뜁니다. `RoadsBetweenFramework.dll`은 0.6.0 빌드 그대로이며 버전도 0.6.0으로 표시됩니다. `Documents/My Games/Fallout4/F4SE/RoadsBetweenFrameworkCompanion.log`에 `Companion condition is ready`가 나오면 정상입니다.
 
 **시나리오 제작자**는 퍽과 플레이어 키워드로 등장 조건을 정하고, 성공과 실패에 따라 다른 모드의 무기·방어구를 착용시키거나 체력·AP·사용자 정의 자원을 소모할 수 있습니다. [자물쇠공 예제](FieldTrial.json)는 본편만으로 작동하도록 작성했습니다. [다른 모드용 양식](ModTrap.json)은 기본으로 꺼져 있습니다. [제작 가이드](SCENARIOS.ko.md)를 확인한 뒤 필요한 파일만 복사하세요.
 
@@ -21,7 +23,7 @@ MO2의 별도 프로필에 **OG-AE Travel MO2** ZIP 하나를 설치하고 F4SE�
 | OG 1.10.163.0 | 0.6.23 | version-1-10-163-0.bin |
 | AE 1.11.240.0 | 0.7.9 | version-1-11-240-0.bin |
 
-1.10.980과 1.10.984 등 다른 실행 버전은 지원하지 않습니다. DLL, 설정 JSON, Scripts/RBFVanillaJourney.pex, MCM/Config 파일을 함께 설치하세요. Mod Configuration Menu(MCM)는 선택 사항입니다. ESP, 핍보이 SWF 교체, HUDFramework, Fusion 관련 모드는 필요하지 않습니다. 현재는 영어 UI와 키보드 조작, 도보 여행을 지원합니다.
+1.10.980과 1.10.984 등 다른 실행 버전은 지원하지 않습니다. DLL 두 개, 설정 JSON, Scripts/RBFVanillaJourney.pex, MCM/Config 파일을 함께 설치하세요. Mod Configuration Menu(MCM)는 선택 사항입니다. ESP, 핍보이 SWF 교체, HUDFramework, Fusion 관련 모드는 필요하지 않습니다. 현재는 영어 UI와 키보드 조작, 도보 여행을 지원합니다.
 
 ## 조작
 
