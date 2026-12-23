@@ -1,4 +1,10 @@
-# Roads Between Framework 0.6.0
+# Roads Between Framework 0.6.1
+
+## 0.6.1
+
+Companions who are following you, including Dogmeat, now arrive with you whenever a trip on foot ends: at the destination, at a stop, or at an encounter. Companions told to wait stay where they are. Update `Scripts/RBFVanillaJourney.pex` together with the rest of the mod.
+
+The DLL is the unchanged 0.6.0 build and still reports version 0.6.0.
 
 **Scenario authors** can require player perks and keywords, equip another mod’s weapon or armour, or drain health, AP and custom resources on either outcome. [FieldTrial.json](FieldTrial.json) is a playable locksmith encounter. [ModTrap.json](ModTrap.json) is a disabled template with placeholder form IDs. Read [the author guide](SCENARIOS.md#player-conditions-and-outcomes) before installing either file.
 
