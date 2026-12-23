@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "mile-six-radio",
+  "name": "Mile Six Radio",
+  "enabled": true,
+  "stories": [
+    {
+      "id": "relay",
+      "kind": "people",
+      "title": "Mile Six Radio",
+      "text": "A lunchbox radio hangs from a milepost. Through the static a medic calls for directions. A dead relay is bolted to the back of the sign.",
+      "weight": 5,
+      "once": true,
+      "actions": [
+        {
+          "label": "Bridge the burned contacts",
+          "stat": "INT",
+          "minutes": 4,
+          "win": {
+            "text": "Your signal gets through. The medic asks you to remember the call sign Blue Finch.",
+            "bonus": 10,
+            "opens": "blue-finch"
+          },
+          "lose": {
+            "text": "The wire snaps. By the time you strip another length, the frequency is quiet.",
+            "delay": 3
+          }
+        },
+        {
+          "label": "Power the relay",
+          "cost": ["cell", 1],
+          "minutes": 2,
+          "win": {
+            "text": "The medic copies your directions and promises to look for you on the road. Her call sign is Blue Finch.",
+            "opens": "blue-finch"
+          }
+        },
+        {
+          "label": "Salvage the battery cover",
+          "minutes": 1,
+          "win": {
+            "text": "The cover holds a strip of bobby pins. Somebody else had the same idea.",
+            "gain": ["pin", 3]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blue-finch",
+      "kind": "people",
+      "title": "Blue Finch, loud and clear",
+      "text": "A caravan medic holds out the battered lunchbox radio. She knows your voice. The directions got her to a patient in time.",
+      "followUp": true,
+      "once": true,
+      "actions": [
+        {
+          "label": "Accept a field dressing kit",
+          "win": {
+            "text": "She tucks two Stimpaks into your pack and taps the radio twice in farewell.",
+            "gain": ["stim", 2]
+          }
+        },
+        {
+          "label": "Ask about the trail ahead",
+          "minutes": 2,
+          "win": {
+            "text": "Her pencil marks a service road on your map. You can make better time on the rest of this trip.",
+            "shortcut": true
+          }
+        }
+      ]
+    }
+  ]
+}

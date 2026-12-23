@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "turnpike",
+  "name": "The Turnpike",
+  "requiresPlugins": ["Fallout4.esm"],
+  "stories": [
+    {
+      "id": "toll",
+      "title": "The last tollbooth",
+      "text": "A raider in a faded transit uniform waves an empty coffee tin. Ten caps buys a ticket. The rifle under the counter looks loaded.",
+      "kind": "hazard",
+      "worldspace": "Fallout4.esm|3C",
+      "level": 3,
+      "cooldownHours": 48,
+      "danger": "raider",
+      "actions": [
+        {
+          "label": "Pay the toll",
+          "cost": ["caps", 10],
+          "win": {
+            "text": "The ticket is a cigarette coupon. You get through quickly.",
+            "pace": -1
+          }
+        },
+        {
+          "label": "Demand a receipt",
+          "stat": "CHA",
+          "base": 16,
+          "minutes": 1,
+          "win": {
+            "text": "The raider checks an empty drawer twice, then waves you through."
+          },
+          "lose": {
+            "text": "He slams the drawer and reaches for his rifle. His crew steps into the road.",
+            "fight": true
+          }
+        }
+      ]
+    }
+  ]
+}

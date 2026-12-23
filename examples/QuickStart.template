@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "your-author-name-roadside",
+  "stories": [
+    {
+      "id": "late-delivery",
+      "title": "Late delivery",
+      "text": "A mailbag lies in a culvert. Someone stitched a note to the strap. If the mail never arrives, at least the tip should.",
+      "actions": [
+        {
+          "label": "Check the envelope",
+          "minutes": 2,
+          "win": {
+            "text": "Five caps rattle out of the envelope. The ink on the address washed away years ago.",
+            "gain": ["caps", 5]
+          }
+        }
+      ]
+    }
+  ]
+}
