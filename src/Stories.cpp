@@ -178,8 +178,11 @@ bool qualifies(const Story& s,const Account& player) {
     if (s.requiresPlayer.missing) return false;
     for (auto id:s.requiresPlayer.perks) if (id && !player.perk(id)) return false;
     for (auto id:s.requiresPlayer.keywords) if (id && !player.keyword(id)) return false;
-    if (const auto party=s.requiresPlayer.companion;party!=Party::any &&
-        player.accompanied()!=std::optional(party==Party::required)) return false;
+    if (const auto party=s.requiresPlayer.companion;party!=Party::any) {
+        const auto& named=s.requiresPlayer.companions;
+        const auto who=std::span(named).first(std::ranges::find(named,Id{})-named.begin());
+        if (player.accompanied(who)!=std::optional(party==Party::required)) return false;
+    }
     for (const auto& a:s.responses())
         if (!usable(a.win.extras,player) || !usable(a.lose.extras,player)) return false;
     return true;

@@ -4,7 +4,10 @@
 #include <RE/Fallout.h>
 #include <spdlog/spdlog.h>
 #include <mutex>
+#include <algorithm>
 #include <limits>
+#include <utility>
+#include <vector>
 #include <cmath>
 
 namespace rb::travel::stories {
@@ -44,6 +47,27 @@ bool follows(const RE::Actor& actor,const RE::PlayerCharacter& player) {
 }
 class Backpack final : public Account {
     RE::PlayerCharacter* player=RE::PlayerCharacter::GetSingleton();
+    // One departure asks for every story. Look for followers only once.
+    mutable bool looked{};
+    mutable std::optional<std::vector<Id>> party;
+    // The reference and NPC record IDs of everyone following the player.
+    std::optional<std::vector<Id>> followers() const {
+        const auto* lists=RE::ProcessLists::GetSingleton();
+        if (!lists || !player || player->IsDead(false)) return {};
+        std::vector<Id> out;
+        // Someone who fell behind can be in a lower list and still arrives with the player.
+        for (const auto* list:{&lists->highActorHandles,&lists->middleHighActorHandles,
+                               &lists->middleLowActorHandles,&lists->lowActorHandles})
+            for (const auto& handle:*list) {
+                const auto actor=handle.get();
+                if (!actor || actor.get()==player || actor->IsDeleted() || actor->IsDisabled() ||
+                    actor->IsDead(false) || !follows(*actor,*player)) continue;
+                const auto* npc=actor->GetObjectReference();
+                out.insert(out.end(),{actor->GetFormID(),npc?npc->GetFormID():0});
+                spdlog::info("Road stories: {:08X} is following, NPC {:08X}",actor->GetFormID(),out.back());
+            }
+        return out;
+    }
     RE::TESBoundObject* resolve(Supply item) const {
         const auto i=static_cast<unsigned>(item);
         if (!player || player->IsDead(false) || i>=std::size(supplies)) return nullptr;
@@ -85,20 +109,10 @@ public:
         auto* k=form<RE::BGSKeyword>(id);
         return k && static_cast<const RE::IKeywordFormBase&>(*player).HasKeyword(k);
     }
-    std::optional<bool> accompanied() const override {
-        const auto* lists=RE::ProcessLists::GetSingleton();
-        if (!lists || !player || player->IsDead(false)) return {};
-        // Someone who fell behind can be in a lower list and still arrives with the player.
-        for (const auto* list:{&lists->highActorHandles,&lists->middleHighActorHandles,
-                               &lists->middleLowActorHandles,&lists->lowActorHandles})
-            for (const auto& handle:*list) {
-                const auto actor=handle.get();
-                if (!actor || actor.get()==player || actor->IsDeleted() || actor->IsDisabled() ||
-                    actor->IsDead(false) || !follows(*actor,*player)) continue;
-                spdlog::info("Road stories: {:08X} is following",actor->GetFormID());
-                return true;
-            }
-        return false;
+    std::optional<bool> accompanied(std::span<const Id> who) const override {
+        if (!std::exchange(looked,true)) party=followers();
+        if (!party) return {};
+        return who.empty()?!party->empty():std::ranges::any_of(who,[&](Id id) {return std::ranges::contains(*party,id);});
     }
     int owned(Id id) const override {
         auto* item=gear(id);

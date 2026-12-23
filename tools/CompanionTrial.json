@@ -28,6 +28,19 @@
           "win": {"text": "A sealed bottle bobs in the runoff.", "gain": ["water", 1]}
         }
       ]
+    },
+    {
+      "id": "wet-nose",
+      "title": "A wet nose",
+      "text": "Dogmeat stops dead, then noses at a loose board under the guardrail.",
+      "companion": "Fallout4.esm|01D15C",
+      "actions": [
+        {
+          "label": "Lift the board",
+          "minutes": 2,
+          "win": {"text": "Someone hid a few caps here. Dogmeat looks very pleased.", "gain": ["caps", 8]}
+        }
+      ]
     }
   ]
 }

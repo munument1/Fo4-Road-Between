@@ -149,6 +149,24 @@ struct Pack {
                 std::string(key)+" must have 1 to 8 form references");
         for (std::size_t i=0;i<list.size();++i) ids[i]=form(list[i],key,&seen);
     }
+    void companion(const Json& j,Requirements& need) {
+        if (!j.contains("companion")) return;
+        const auto& v=j.at("companion");
+        need.companion=v=="none"?Party::none:Party::required;
+        if (v=="none" || v=="required") return;
+        const bool one=v.is_string() && v.get_ref<const std::string&>().contains('|');
+        require(one || (v.is_array() && !v.empty() && v.size()<=need.companions.size()),
+                "companion must be \"required\", \"none\" or 1 to 8 form references");
+        // Any one of them is enough, so an absent plugin only removes its own entry.
+        const bool other=std::exchange(unresolved,false);
+        std::set<std::string> seen;
+        std::size_t count=0;
+        for (std::size_t i=0;i<(one?1:v.size());++i) {
+            const auto who=form(one?v:v[i],"companion",&seen);
+            if (!std::exchange(unresolved,false)) need.companions[count++]=who;
+        }
+        unresolved=other || !count;
+    }
     Extras extras(const Json& j) {
         Extras result;
         if (j.contains("equip")) {
@@ -240,8 +258,7 @@ struct Pack {
         std::set<std::string> seen;
         conditions(j,"requiresPerks",s.requiresPlayer.perks,seen);
         conditions(j,"requiresKeywords",s.requiresPlayer.keywords,seen);
-        if(j.contains("companion"))s.requiresPlayer.companion=symbol<Party>(j.at("companion"),"companion",{
-            {"required",Party::required},{"none",Party::none}});
+        companion(j,s.requiresPlayer);
         s.level=number(j,"level",1,100,1);
         s.weight=number(j,"weight",1,10,1);
         s.cooldown=number(j,"cooldownHours",0,maxCooldownHours,-1);

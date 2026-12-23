@@ -79,6 +79,7 @@ enum class Party {any,required,none};
 struct Requirements {
     std::array<Id,8> perks{},keywords{};
     Party companion=Party::any;
+    std::array<Id,8> companions{}; // any one of these NPCs, or anybody if empty
     bool missing{};
 };
 enum class Payment {none,paid,shortfall,reverted,conflict,partial};
@@ -90,8 +91,9 @@ struct Account {
     // Older hosts have no access to player forms and must not offer restricted stories.
     virtual bool perk(Id) const {return false;}
     virtual bool keyword(Id) const {return false;}
-    // Whether anyone follows the player. Empty if the host cannot tell.
-    virtual std::optional<bool> accompanied() const {return {};}
+    // Whether one of these NPCs follows the player, or anybody if none are given.
+    // Empty if the host cannot tell.
+    virtual std::optional<bool> accompanied(std::span<const Id>) const {return {};}
     virtual int owned(Id) const {return -1;}
     virtual bool grant(Id) {return false;}
     virtual bool equip(Id) {return false;}

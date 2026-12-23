@@ -58,7 +58,22 @@ Set `"requiresPerks": ["Fallout4.esm|0523FF"]` and `"requiresKeywords": ["Fallou
 
 Use the original plugin filename plus a nonzero local hex ID of 1–6 digits, up to FFF for light plugins. Leave off `0x` and the runtime index. A missing plugin in these new fields, an invalid record type, a missing owned-only item or a resource the engine cannot read excludes that story, including when only one branch needs it. Explicit `requiresPlugins` and `worldspace` dependencies still apply to the entire pack. Malformed JSON, duplicate resources, out-of-range IDs and unsupported fields reject the pack.
 
-`"companion": "required"` offers the story only while someone follows you, and `"companion": "none"` only while you travel alone. Omit the field if it does not matter. It is checked once at departure and holds for that trip. Anyone currently following the player counts, including Dogmeat, modded companions and quest followers. A companion told to wait does not. You cannot ask for a particular companion, so keep names out of the text. [CompanionTrial.json](CompanionTrial.json) has one story of each kind, ready to copy into the scenario folder.
+`"companion": "required"` offers the story only while someone follows you, and `"companion": "none"` only while you travel alone. Omit the field if it does not matter. It is checked once at departure and holds for that trip. Anyone currently following the player counts, including Dogmeat, modded companions and quest followers. A companion told to wait does not. [CompanionTrial.json](CompanionTrial.json) has one story for any companion, one for travelling alone and one for Dogmeat, ready to copy into the scenario folder.
+
+To ask for a particular companion, use a form reference instead: `"companion": "Fallout4.esm|01D15C"` offers the story only while Dogmeat follows you. A list of 1 to 8, such as `["Fallout4.esm|002F1E", "Fallout4.esm|019FD9"]`, needs any one of them. Use the ID of the NPC or of its placed reference. An entry whose plugin is not installed is ignored, and a story with no entry left stays hidden. Name a companion in the text only if the story asks for that one alone.
+
+| Companion | Form | Companion | Form |
+| --- | --- | --- | --- |
+| Cait | `Fallout4.esm\|079249` | Nick Valentine | `Fallout4.esm\|002F24` |
+| Codsworth | `Fallout4.esm\|0179FF` | Paladin Danse | `Fallout4.esm\|027683` |
+| Curie | `Fallout4.esm\|027686` | Piper | `Fallout4.esm\|002F1E` |
+| Deacon | `Fallout4.esm\|045AC9` | Preston Garvey | `Fallout4.esm\|019FD9` |
+| Dogmeat | `Fallout4.esm\|01D15C` | Strong | `Fallout4.esm\|027682` |
+| Hancock | `Fallout4.esm\|022613` | X6-88 | `Fallout4.esm\|0BBEE6` |
+| MacCready | `Fallout4.esm\|02740E` | Ada | `DLCRobot.esm\|00FD5A` |
+| Old Longfellow | `DLCCoast.esm\|006E5B` | Gage | `DLCNukaWorld.esm\|00881D` |
+
+In JSON, write a plain `|` without the backslash.
 
 ### What happens after a roll
 
