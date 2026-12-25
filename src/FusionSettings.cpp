@@ -36,6 +36,14 @@ struct Controls {
         if (!lib) return false;
         const auto* v=reinterpret_cast<const unsigned*>(GetProcAddress(lib,"F4SEPlugin_Version"));
         if (!v || !compat::framework(v[0],v[1])) return false;
+        // Client and ClientOptions follow the host ABI, whatever the release number says.
+        const auto api=std::bit_cast<const FUSIONUI_HostApi*(*)()>(GetProcAddress(lib,
+            "?HostApiTable@game@fusionui@@YAPEBUFUSIONUI_HostApi@@XZ"));
+        const auto* host=api?api():nullptr;
+        if (!host || host->abiVersion!=FUSIONUI_ABI_VERSION) {
+            spdlog::warn("Fusion Framework {:08X} UI ABI changed",v[1]);
+            return false;
+        }
         auto bind=[&]<class T>(T& fn,const char* name) {
             fn=std::bit_cast<T>(GetProcAddress(lib,name));
             if (!fn) spdlog::warn("Missing Fusion Settings export {}",name);
@@ -179,7 +187,7 @@ void install(const std::filesystem::path& data,bool korean) {
             spec.pausesGame=true;
             spec.settingsLabel="Roads Between";
             spec.settingsCategory="Script Extender";
-            spec.settingsVersion="1.3.1";
+            spec.settingsVersion="1.3.2";
             spec.settingsReset=reset;
             auto client=std::make_unique<Page>(data,korean);
             if (ui.registerPage(*client,spec,sizeof(spec))) {

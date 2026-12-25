@@ -24,7 +24,7 @@ def check(game, library, vehicles):
     fv = pefile.PE(str(vehicles))
     export = next(x for x in fv.DIRECTORY_ENTRY_EXPORT.symbols if x.name == b"F4SEPlugin_Version")
     header, encoded = struct.unpack("<II", fv.get_data(export.address, 8))
-    require(header == 1 and 0x02020000 <= encoded < 0x04000000, "vehicle build")
+    require(header == 1 and encoded >= 0x02020000, "vehicle build")
     print(f"Fusion Vehicles {encoded >> 24}.{(encoded >> 16) & 255}.{(encoded >> 4) & 4095}")
     if library.name == "version-1-10-163-0.bin":
         og = src.split("bool ogCalls() {")[1].split("bool aeCalls() {")[0]

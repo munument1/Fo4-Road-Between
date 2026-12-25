@@ -7,7 +7,7 @@ if is_plat("windows") and is_mode("releasedbg") then
 end
 includes("vendor/commonlibf4")
 set_project("RoadsBetweenFO4")
-set_version("1.3.1")
+set_version("1.3.2")
 set_languages("c++23")
 set_encodings("utf-8")
 set_warnings("allextra")

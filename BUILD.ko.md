@@ -1,5 +1,11 @@
 # 빌드와 검증
 
+## 1.3.2 · Fusion 4.x
+
+1.3.1은 `FusionCompatibility.h`에서 4.0 이상을 모두 거부했다. 그래서 Fusion Map 4.0.0과 Framework 4.0.1에서는 점선 경로와 F7 이동, Fusion Settings 페이지가 모두 꺼지고 화살표 미리보기만 남았다. 1.3.2는 버전 상한을 없앴다. 지도는 함수 지문으로, Framework는 내보내기와 호스트 ABI로 판단하며 설정 페이지도 등록 전에 ABI를 확인한다. Framework의 주 버전은 Map보다 낮으면 안 된다.
+
+Map 4.0.0에서 검사하는 함수 일곱 개는 3.1.0 지문과 모두 같다. 그래서 새 레이아웃을 추가하지 않았고 로그에도 `Confirmed Fusion Map 04000000 (3.1 layout, world +190)`으로 남는다. Framework 4.0.1은 필요한 내보내기 36개를 모두 제공하며 호스트 ABI는 1, `ClientOptions`는 0x50바이트로 3.1.0과 같다. Fusion Vehicles 4.0.0은 확인하지 않았다.
+
 ## 1.3.1 · Fusion Map 3.1.0과 동료 이동
 
 Fusion Map 3.1.0은 3.0.0과 그리기 코드가 같지만 `UiState`의 월드 포인터가 `0x168`에서 `0x190`으로 옮겨졌다. 지문만 추가하면 잘못된 메모리를 읽게 된다. `mapLayout`은 지문을 확인한 `DrawRoutes`의 `lea rax,[rdx+오프셋]`에서 위치를 읽어 `MapBuild::uiWorld`로 넘기고, `MapOverlay`는 그 값만 사용한다. 새 버전을 추가할 때도 이 명령을 먼저 확인한다.

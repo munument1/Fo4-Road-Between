@@ -19,15 +19,15 @@ def info(path):
         if not addr: raise ValueError('Missing plugin metadata in '+path.name)
         header,v=struct.unpack('<II',pe.get_data(addr,8))
         print(path.name, f"{v>>24}.{(v>>16)&255}.{(v>>4)&4095}",flush=True)
-        if header!=1 or not 0x02020000<=v<0x04000000:
+        if header!=1 or v<0x02020000:
             raise ValueError("Unsupported SDK generation in "+path.name)
         return v
 
 def inspect(overlay,framework,vehicles,tester):
     m=info(overlay)
     f=info(framework)
-    if m>=0x03000000 and f<0x03000000:
-        raise ValueError('Map 3.x needs Framework 3.x')
+    if f>>24 < m>>24:
+        raise ValueError(f'Map {m>>24}.x needs Framework {m>>24}.x or later')
     check_ui(framework)
     if vehicles:
         info(vehicles)

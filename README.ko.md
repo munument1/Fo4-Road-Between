@@ -1,4 +1,4 @@
-# Roads Between FO4 1.3.1
+# Roads Between FO4 1.3.2
 
 **시나리오 제작자**는 퍽과 플레이어 키워드로 등장 조건을 정하고, 성공과 실패에 따라 다른 모드의 무기·방어구를 착용시키거나 체력·AP·사용자 정의 자원을 소모할 수 있습니다. [자물쇠공 예제](FieldTrial.json)는 본편만으로 작동하도록 작성했습니다. [다른 모드용 양식](ModTrap.json)은 기본으로 꺼져 있습니다. [제작 가이드](SCENARIOS.ko.md)를 확인한 뒤 필요한 파일만 복사하세요.
 
@@ -25,8 +25,8 @@
 1. 게임 실행 파일의 버전에 맞는 [F4SE](https://f4se.silverlock.org/)와 [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327)를 설치합니다. 아래 두 조합만 지원합니다.
    - OG **1.10.163.0**은 F4SE **0.6.23**과 `version-1-10-163-0.bin`을 사용합니다.
    - AE **1.11.240.0**은 F4SE **0.7.9**와 `version-1-11-240-0.bin`을 사용합니다.
-2. [Fusion Framework](https://www.nexusmods.com/fallout4/mods/111399)와 [Fusion Map](https://www.nexusmods.com/fallout4/mods/112136)의 버전을 맞춰 설치합니다. 기준 조합은 두 파일 모두 2.2.0, 3.0.0 또는 3.1.0입니다.
-3. MO2에서 `RoadsBetweenFO4-1.3.1-FusionMap-MO2.zip`으로 이전 본편을 완전히 교체합니다. 이전 설치 폴더에 직접 저장한 `Travel.ini`와 `Translations/custom.json`이 있다면 먼저 따로 보관하세요. 수동 설치 시 `F4SE`, `Scripts`를 게임의 `Data` 아래에 둡니다. DLL, `RoadsBetweenJourney.pex`와 두 언어의 JSON이 모두 필요합니다. 별도 ESP는 없습니다.
+2. [Fusion Framework](https://www.nexusmods.com/fallout4/mods/111399)와 [Fusion Map](https://www.nexusmods.com/fallout4/mods/112136)의 버전을 맞춰 설치합니다. 기준 조합은 두 파일 모두 2.2.0, 3.0.0 또는 3.1.0이거나, Map 4.0.0과 Framework 4.0.1입니다.
+3. MO2에서 `RoadsBetweenFO4-1.3.2-FusionMap-MO2.zip`으로 이전 본편을 완전히 교체합니다. 이전 설치 폴더에 직접 저장한 `Travel.ini`와 `Translations/custom.json`이 있다면 먼저 따로 보관하세요. 수동 설치 시 `F4SE`, `Scripts`를 게임의 `Data` 아래에 둡니다. DLL, `RoadsBetweenJourney.pex`와 두 언어의 JSON이 모두 필요합니다. 별도 ESP는 없습니다.
 4. 구버전의 Roads Between 전용 MCM 한글 패치는 끕니다. 본편에 한국어가 포함되어 있습니다. 이 모드에는 MCM이 필요 없으며 다른 모드의 MCM은 그대로 두세요.
 
 1.0.0에서 업데이트할 때는 진행 중인 여행을 먼저 끝내고 기존 세이브와 같은 이름의 `.f4se` 파일을 함께 보관하세요. 처음에는 이야기 기록이 비어 있습니다. 새 설정은 기본값으로 시작하고 직접 저장한 값은 유지됩니다.
@@ -115,7 +115,7 @@ iUnits=1
 
 ## Fusion Vehicles로 여행하기
 
-[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130)는 선택 사항입니다. 2.2.0, 3.0.0, 3.1.0 배포 파일을 기준으로 합니다. 3.0.0 압축본의 차량 DLL은 내부 버전이 3.0.1입니다. 운전석이나 조종석에 탑승한 후 **F8**로 새 경로를 선택하세요. 목적지 선택 뒤 탈것을 바꾸거나 내렸다면 다시 선택해야 합니다.
+[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130)는 선택 사항입니다. 2.2.0, 3.0.0, 3.1.0 배포 파일을 기준으로 합니다. 3.0.0 압축본의 차량 DLL은 내부 버전이 3.0.1입니다. 4.0.0도 연결을 허용하지만 이 버전으로 시험하지는 않았습니다. 운전석이나 조종석에 탑승한 후 **F8**로 새 경로를 선택하세요. 목적지 선택 뒤 탈것을 바꾸거나 내렸다면 다시 선택해야 합니다.
 
 | 출발 상태 | 지도 표시 | 여행 도중 조우 |
 |---|---|---|
@@ -225,7 +225,7 @@ iUnits=1
 
 점선은 [스카이림 원본의 미리보기](https://github.com/AGBFCED/RoadsBetween/blob/5bc2eed128bdfdedb6114add46ed191aa8bb103f/src/overlay.hpp)를 참고했습니다. 화면에서 일정한 간격으로 짧은 선을 그리고 어두운 테두리를 둘렀습니다. 지도 확대에 맞춰 내비메시의 세부 굴곡을 다시 그립니다. Live 지도에서 현재 월드의 카메라 정보를 사용할 수 있으면 보행면의 높이도 반영합니다. Live 지도에서는 일부 다리나 도로의 원거리 모델이 생략될 수 있습니다. 물을 가로지르는 것처럼 보이면 평면 지도와 비교해 보세요.
 
-Fusion Map의 기본 경로 메시지는 구간마다 화살표와 핀을 그립니다. 점선은 실행 중 Fusion Map의 지도 그리기 호출 한 곳에 연결해 기존 경로 위, 장소 아이콘 아래에 그립니다. 설치된 Fusion Map과 Framework 파일은 수정하지 않습니다. Framework 2.2~3.x에서는 사용하는 함수와 인터페이스 크기를 확인합니다. 지도는 그리기, 좌표 변환, 카메라와 월드 정보 등 일곱 부분을 확인합니다. 기존 구조를 유지한 재빌드라면 코드의 위치와 버전이 바뀌어도 자동으로 인식할 수 있습니다.
+Fusion Map의 기본 경로 메시지는 구간마다 화살표와 핀을 그립니다. 점선은 실행 중 Fusion Map의 지도 그리기 호출 한 곳에 연결해 기존 경로 위, 장소 아이콘 아래에 그립니다. 설치된 Fusion Map과 Framework 파일은 수정하지 않습니다. 버전 상한은 없으며 Framework 2.2 이상에서 사용하는 함수와 인터페이스 크기를 확인합니다. 지도는 그리기, 좌표 변환, 카메라와 월드 정보 등 일곱 부분을 확인합니다. 기존 구조를 유지한 재빌드라면 코드의 위치와 버전이 바뀌어도 자동으로 인식할 수 있습니다.
 
 지도 구조가 변경됐거나 다른 플러그인이 같은 그리기 호출을 교체한 경우, 필요한 그리기 함수가 없는 경우에는 RouteLink v1 화살표 미리보기를 시도합니다. 이때는 F7 여행을 시작할 수 없습니다. `Dashed=0`에서도 화살표만 표시합니다. 새 게임 실행 파일이나 크게 바뀐 Fusion 인터페이스는 별도 검토가 필요합니다.
 

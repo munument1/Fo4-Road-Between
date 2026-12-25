@@ -457,7 +457,7 @@ class Runtime {
 public:
     void init() {
         cfg.load();
-        spdlog::info("RoadsBetweenFO4 1.3.1 | VK={} autoOpen={} offRoad={} maxSnap={} arrows={} minLeg={} tolerance={}",
+        spdlog::info("RoadsBetweenFO4 1.3.2 | VK={} autoOpen={} offRoad={} maxSnap={} arrows={} minLeg={} tolerance={}",
             cfg.vk,cfg.autoOpen,cfg.roadBias,cfg.maxSnap,cfg.display.maxArrows,cfg.display.minLeg,cfg.display.tolerance);
     }
     void lifecycle(Messaging::Message* msg) {

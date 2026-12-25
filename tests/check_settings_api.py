@@ -20,7 +20,7 @@ def check(library):
         exports = {symbol.name: symbol.address for symbol in pe.DIRECTORY_ENTRY_EXPORT.symbols}
         version = pe.get_data(exports[b"F4SEPlugin_Version"], 8)
         header, v = struct.unpack("<II", version)
-        if header != 1 or not (0x02020000 <= v < 0x04000000):
+        if header != 1 or v < 0x02020000:
             raise ValueError("Unsupported Framework version")
         label = f"{v >> 24}.{(v >> 16) & 255}.{(v >> 4) & 4095}"
         if not exports.get(b"?CurrentHotkey@keys@fusionui@@YA?AU?$pair@HH@std@@PEBD0@Z"):

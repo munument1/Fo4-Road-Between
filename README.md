@@ -1,4 +1,4 @@
-# Roads Between FO4 1.3.1
+# Roads Between FO4 1.3.2
 
 **Scenario authors** can require player perks and keywords, equip another mod’s weapon or armour, or drain health, AP and custom resources on either outcome. [FieldTrial.json](FieldTrial.json) is a playable locksmith encounter. [ModTrap.json](ModTrap.json) is a disabled template with placeholder form IDs. Read [the author guide](SCENARIOS.md#player-conditions-and-outcomes) before installing either file.
 
@@ -27,13 +27,13 @@ Choose the row matching your Fallout4.exe. Use [F4SE](https://f4se.silverlock.or
 | OG 1.10.163.0 | 0.6.23 | `version-1-10-163-0.bin` |
 | AE 1.11.240.0 | 0.7.9 | `version-1-11-240-0.bin` |
 
-Only these two builds are supported. Install matching releases of **Fusion Framework** and **Fusion Map**. The reference pairs are 2.2.0, 3.0.0 and 3.1.0. In MO2 install `RoadsBetweenFO4-1.3.1-FusionMap-MO2.zip` as a complete replacement. Keep a separate copy of your own `Travel.ini` and `Translations/custom.json` if you saved them inside the previous installation. Keep the DLL, `Scripts/RoadsBetweenJourney.pex` and both translation JSONs together. Launch through F4SE. No ESP or Mod Configuration Menu is required.
+Only these two builds are supported. Install matching releases of **Fusion Framework** and **Fusion Map**. The reference pairs are 2.2.0, 3.0.0, 3.1.0 and Map 4.0.0 with Framework 4.0.1. In MO2 install `RoadsBetweenFO4-1.3.2-FusionMap-MO2.zip` as a complete replacement. Keep a separate copy of your own `Travel.ini` and `Translations/custom.json` if you saved them inside the previous installation. Keep the DLL, `Scripts/RoadsBetweenJourney.pex` and both translation JSONs together. Launch through F4SE. No ESP or Mod Configuration Menu is required.
 
 **Upgrading from 1.0.0** — Finish the active trip first. Keep your existing game save and matching .f4se file. The first journey starts with empty story history. Missing settings use the new defaults. An explicit choice in Travel.ini takes precedence.
 
 **Upgrading from 0.8 or earlier** — Disable the old Roads Between MCM language patch and replace the old main installation to avoid stale menu files. Other mods can still use MCM. Your previous `[Travel]` values are read until you save an edit or reset in Fusion Settings. The old files are never written.
 
-**After a Fusion update** the plugin checks the functions it needs in Framework 2.2–3.x. The dotted route depends on seven parts of Fusion Map, including its drawing and projection functions. A rebuilt or relocated copy that still matches a reviewed layout can work without a Roads Between update. The check runs on the loaded module and leaves installed files unchanged. Look for `dashed (verified Fusion Map)` in the F4SE log.
+**After a Fusion update** the plugin checks the functions it needs in Framework 2.2 and later. There is no upper version limit. The dotted route depends on seven parts of Fusion Map, including its drawing and projection functions. A rebuilt or relocated copy that still matches a reviewed layout can work without a Roads Between update. The check runs on the loaded module and leaves installed files unchanged. Look for `dashed (verified Fusion Map)` in the F4SE log.
 
 If the layout changes, another mod replaces the drawing call, a required interface is missing, or `Dashed=0`, the plugin can still request RouteLink v1 arrow previews. F7 journeys need the verified map layer. Major API changes and new Fallout 4 runtimes need a separate review.
 
@@ -59,7 +59,7 @@ Enabled by default in **Fusion Settings → Script Extender → Roads Between**.
 
 ## Driving and flying
 
-[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130) is optional. The 2.2.0, 3.0.0 and 3.1.0 downloads use the riding API. The 3.0.0 download reports 3.0.1 in its DLL. Take the driver's or pilot's seat, then press **F8** to plan a new route. Plan again if you change vehicles or get out.
+[Fusion Vehicles](https://www.nexusmods.com/fallout4/mods/112130) is optional. The 2.2.0, 3.0.0 and 3.1.0 downloads use the riding API. The 3.0.0 download reports 3.0.1 in its DLL. Version 4.0.0 is accepted but has not been tested with this release. Take the driver's or pilot's seat, then press **F8** to plan a new route. Plan again if you change vehicles or get out.
 
 | Travel mode | Map marker and route | Encounters |
 |---|---|---|
