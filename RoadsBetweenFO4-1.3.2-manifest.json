@@ -1,0 +1,57 @@
+{
+  "machine": "AMD64",
+  "exports": [
+    "F4SEPlugin_Load",
+    "F4SEPlugin_Query",
+    "F4SEPlugin_Version",
+    "RoadsBetweenFO4_RouteV1"
+  ],
+  "imports": [
+    "bcrypt.dll",
+    "ole32.dll",
+    "SHELL32.dll",
+    "USER32.dll",
+    "MSVCP140.dll",
+    "MSVCP140_ATOMIC_WAIT.dll",
+    "KERNEL32.dll",
+    "VCRUNTIME140.dll",
+    "VCRUNTIME140_1.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "VERSION.dll"
+  ],
+  "version": "1.3.2",
+  "dll_sha256": "0394f1b384855d4db710873f0233ad2d5190fa9a1d443dd85ac55d6f4cc5a125",
+  "script_sha256": "ca7014ca147d8e2b7801a7bfbaa8625f20436e4b2b80fc57de27df76606e8e14",
+  "mod": {
+    "name": "RoadsBetweenFO4-1.3.2-FusionMap-MO2.zip",
+    "bytes": 820914,
+    "sha256": "d24c75633826b8e77d5279327b9cfadb34defa79f361fdccc62597db896f8da8",
+    "files": 24
+  },
+  "examples": {
+    "name": "RoadsBetweenFO4-1.3.2-Example-Scenarios-MO2.zip",
+    "bytes": 1754,
+    "sha256": "c6db4cad567db4977122f7a164e634a165ff1d46ddffd808c478df65245b7e9e",
+    "files": 2
+  },
+  "translations": {
+    "name": "RoadsBetweenFO4-1.3.2-Translator-Kit.zip",
+    "bytes": 65638,
+    "sha256": "f33d1b24204ee88b4ce97379dcae548fa509012ddccf433bdc7ae6d107247199",
+    "files": 5
+  },
+  "source": {
+    "name": "RoadsBetweenFO4-1.3.2-source.zip",
+    "bytes": 2570734,
+    "sha256": "5ad97636b005194f04b2cf22bc04c0e1b401fa4a38ad5720f8ebf3b0b0a0210d",
+    "files": 2204
+  }
+}
